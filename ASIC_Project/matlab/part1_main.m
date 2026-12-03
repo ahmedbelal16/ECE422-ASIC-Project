@@ -34,25 +34,25 @@ fprintf('2) Cross-check built-in vs hand-written XOR : %d / 2048 match\n', ...
 fprintf('   Clean codewords flagged as error          : %d (expect 0)\n\n', ...
         sum(e_clean));
 
-%% 3) The doctor's test cases (packet level: TX -> link -> RX)
+%% 3) The doctor's test cases (packet level)
+%  Each case = data sent by TX + the two words RX receives (header, payload).
 lab = {'rx_valid', 'rx_error', '(ignored)'};
-ex  = { 'Clean packet',            hex2dec('123'), 0,               0;
-        '1-bit error in header',   hex2dec('123'), hex2dec('0200'), 0;
-        '1-bit error in payload',  hex2dec('123'), 0,               hex2dec('0001');
-        '2-bit error in header',   hex2dec('123'), hex2dec('0003'), 0;
-        '2-bit error in payload',  hex2dec('123'), 0,               hex2dec('0201');
-        'Payload = header (7EB)',  hex2dec('7EB'), 0,               0 };
-HDR_CW = ham_encode(hex2dec('7EB'));
+H   = hex2dec('7EBE');                 % correct header word
+ex  = { 'Clean packet',            hex2dec('123'), H,              hex2dec('1234');
+        '1-bit error in header',   hex2dec('123'), hex2dec('7CBE'), hex2dec('1234');
+        '1-bit error in payload',  hex2dec('123'), H,              hex2dec('1235');
+        '2-bit error in header',   hex2dec('123'), hex2dec('7EBD'), hex2dec('1234');
+        '2-bit error in payload',  hex2dec('123'), H,              hex2dec('1035');
+        'Payload = header (7EB)',  hex2dec('7EB'), H,              hex2dec('7EBE') };
 fprintf('3) Doctor''s test cases - one example each\n');
-fprintf('   %-24s %5s %6s %6s | %6s %6s | %-9s %-9s %7s\n', ...
-        'Case', 'data', 'hflip', 'pflip', 'rx_hdr', 'rx_pay', 'header', 'payload', 'rx_data');
+fprintf('   %-24s %5s %8s | %6s %6s | %-9s %-9s %7s\n', ...
+        'Case', 'data', 'TX sends', 'rx_hdr', 'rx_pay', 'header', 'payload', 'rx_data');
 for n = 1:size(ex, 1)
-    [d, hf, pf] = ex{n, 2:4};
-    [cw, h, p, rx] = packet_model(d, hf, pf);
+    [d, rh, rp] = ex{n, 2:4};
+    [cw, h, p, rx] = packet_model(d, rh, rp);
     if p == 2, rxs = '-'; else, rxs = dec2hex(rx, 3); end
-    fprintf('   %-24s %5s %6s %6s | %6s %6s | %-9s %-9s %7s\n', ex{n, 1}, ...
-            dec2hex(d, 3), dec2hex(hf, 4), dec2hex(pf, 4), ...
-            dec2hex(bitxor(HDR_CW, hf), 4), dec2hex(bitxor(cw, pf), 4), ...
+    fprintf('   %-24s %5s %8s | %6s %6s | %-9s %-9s %7s\n', ex{n, 1}, ...
+            dec2hex(d, 3), dec2hex(cw, 4), dec2hex(rh, 4), dec2hex(rp, 4), ...
             lab{h + 1}, lab{p + 1}, rxs);
 end
 
@@ -71,7 +71,7 @@ end
 fprintf('   Expected: errors are found only in the corrupted word, every time;\n');
 fprintf('   the clean 7EB payloads give rx_valid (no false trigger).\n\n');
 
-%% 4) Error statistics: random 0, 1, 2, 3 bit errors
+%% 4) Error statistics: random words with 0, 1, 2, 3 bit errors
 rng(0);                                   % fixed seed -> same numbers every run
 N = 10000;
 rate = zeros(1, 4);
@@ -82,7 +82,7 @@ for ne = 0:3
     for n = 1:N
         if ne > 0
             pos   = randperm(15, ne) - 1;             % ne different bit positions
-            cw(n) = bitxor(cw(n), sum(2.^pos));
+            cw(n) = bitxor(cw(n), sum(2.^pos));      % invert those bits (errors)
         end
     end
     [~, e] = ham_check(cw);
@@ -99,7 +99,7 @@ title('Hamming(15,11) error detection');
 ylim([0 110]); grid on;
 text(0:3, rate + 4, compose('%.1f%%', rate), 'HorizontalAlignment', 'center');
 
-%% 5) Syndrome of every single-bit error
+%% 5) Syndrome of every single-bit error (each bit of 15'h1234 inverted in turn)
 base = hex2dec('1234');
 fprintf('5) Single-bit error syndromes (sent codeword 15''h1234)\n');
 fprintf('   %-5s %-5s %-9s %-7s\n', 'Bit', 'Name', 'Received', 'S3..S0');
