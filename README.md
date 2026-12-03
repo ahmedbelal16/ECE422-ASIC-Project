@@ -15,8 +15,8 @@ ASIC_Project/
 │   ├── test_vectors.txt    Bonus – 2308 test packets with expected outputs for the RTL testbench
 │   ├── results/            MATLAB output screenshots and detection-rate chart
 │   └── README.txt          how to run, file format of test_vectors.txt
-├── rtl/                    Part II – RTL (TX, RX, top)
-├── tb/                     Part II – testbenches
+├── rtl/                    Part II – RTL: parity_gen.v, TX.v, RX.v, Top_module.v + FSM diagrams
+├── tb/                     Part II – Top_module_tb.v (directed), Top_module_auto_tb.v (bonus, reads test_vectors.txt), results/
 ├── syn/                    Part III – synthesis, STA, formal verification
 └── pnr/                    Part IV – placement and routing
 ```
@@ -26,6 +26,6 @@ ASIC_Project/
 | Part | Content | Status |
 |---|---|---|
 | I | Literature review, MATLAB golden model, test vectors (bonus) | Done |
-| II | RTL and verification | In progress |
+| II | RTL, FSMs, directed TB (32/32 pass), automated TB vs MATLAB (11540/11540 pass) | Done |
 | III | Synthesis | – |
 | IV | Placement and routing | – |
