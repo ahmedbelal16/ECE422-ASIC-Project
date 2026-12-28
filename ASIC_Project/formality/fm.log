@@ -1,0 +1,172 @@
+
+                                 Formality (R)
+
+               Version O-2018.06-SP1 for linux64 - Jul 18, 2018 
+
+                    Copyright (c) 1988 - 2018 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+            or distribution of this software is strictly prohibited.
+
+  ** Highlights of Formality (R) Version O-2018.06 **
+   - Improved default solver strategy for reducing inconclusive verifications
+   - Automatic analysis to detect UPF issues before verification
+   - Enhanced UPF features for consistency with the Synopsys low power flow
+   - Improved GUI report display and filtering
+
+   * Please refer to the Formality Release Notes for details and additional enhancements
+
+Build: 5103612
+Hostname: IC_EDA
+Current time: Sun Dec 27 19:42:06 2026
+
+Loading db file '/home/synopsys/fm/O-2018.06-SP1/libraries/syn/gtech.db'
+set design Top_module
+Top_module
+set_app_var search_path "/home/ICer/ASIC/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM"
+/home/ICer/ASIC/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM
+read_db -technology_library [list NangateOpenCellLibrary_ss0p95v125c.db]
+Loading db file '/home/ICer/ASIC/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95v125c.db'
+1
+set_svf ../syn/default.svf
+SVF set to '../syn/default.svf'.
+1
+read_verilog -container r {../rtl/parity_gen.v ../rtl/TX.v ../rtl/RX.v ../rtl/Top_module.v}
+No target library specified, default is WORK
+Loading verilog file '/mnt/hgfs/Files/ASIC_Project/rtl/Top_module.v'
+Loading verilog file '/mnt/hgfs/Files/ASIC_Project/rtl/parity_gen.v'
+Loading verilog file '/mnt/hgfs/Files/ASIC_Project/rtl/TX.v'
+Loading verilog file '/mnt/hgfs/Files/ASIC_Project/rtl/RX.v'
+Current container set to 'r'
+1
+set_top r:/WORK/${design}
+Setting top design to 'r:/WORK/Top_module'
+Status:   Elaborating design TX   ...  
+Status:   Elaborating design parity_gen   ...  
+Status:   Elaborating design RX   ...  
+Status:  Implementing inferred operators...
+
+************ Library Checking Summary ************
+Warning:  127 unlinked power cell(s) with no power down functions on outputs.
+Warning:  29 unlinked power cell(s) with no power down function on an ff or latch.
+        Use 'report_libraries -defects all' for more details.
+**************************************************
+
+Top design successfully set to 'r:/WORK/Top_module'
+Reference design set to 'r:/WORK/Top_module'
+1
+read_verilog -container i ../syn/outputs/${design}.v
+No target library specified, default is WORK
+Loading verilog file '/mnt/hgfs/Files/ASIC_Project/syn/outputs/Top_module.v'
+Current container set to 'i'
+1
+set_top i:/WORK/${design}
+Setting top design to 'i:/WORK/Top_module'
+Status:  Implementing inferred operators...
+
+************ Library Checking Summary ************
+Warning:  127 unlinked power cell(s) with no power down functions on outputs.
+Warning:  29 unlinked power cell(s) with no power down function on an ff or latch.
+        Use 'report_libraries -defects all' for more details.
+**************************************************
+
+Top design successfully set to 'i:/WORK/Top_module'
+Implementation design set to 'i:/WORK/Top_module'
+1
+#The netlist has clock gating cells
+set verification_clock_gate_hold_mode low
+low
+match
+Reference design is 'r:/WORK/Top_module'
+Implementation design is 'i:/WORK/Top_module'
+Status:  Checking designs...
+Status:  Building verification models...
+Status:  Processing Guide Commands...
+
+***************************** Guidance Summary *****************************
+                                         Status
+Command                 Accepted   Rejected  Unsupported  Unprocessed  Total
+----------------------------------------------------------------------------
+change_names        :          1          0          0          0          1
+environment         :          4          0          0          0          4
+instance_map        :          3          0          0          0          3
+mark                :          4          0          0          0          4
+reg_constant        :          1          0          0          0          1
+ungroup             :          4          0          0          0          4
+uniquify            :          1          0          0          0          1
+ununiquify          :          1          0          0          0          1
+
+SVF files read:
+      ../syn/default.svf
+
+SVF files produced:
+  /mnt/hgfs/Files/ASIC_Project/formality/formality_svf/
+    svf.txt
+****************************************************************************
+
+Status:  Matching...
+    
+*********************************** Matching Results ***********************************    
+ 56 Compare points matched by name    
+ 0 Compare points matched by signature analysis    
+ 0 Compare points matched by topology    
+ 29 Matched primary inputs, black-box outputs    
+ 0(2) Unmatched reference(implementation) compare points    
+ 0(0) Unmatched reference(implementation) primary inputs, black-box outputs    
+----------------------------------------------------------------------------------------    
+Unmatched Objects                                                        REF        IMPL    
+----------------------------------------------------------------------------------------    
+ Registers                                                                 0           2    
+   Clock-gate LAT                                                          0           2    
+****************************************************************************************
+
+1
+set successful [verify]
+Reference design is 'r:/WORK/Top_module'
+Implementation design is 'i:/WORK/Top_module'
+    
+*********************************** Matching Results ***********************************    
+ 56 Compare points matched by name    
+ 0 Compare points matched by signature analysis    
+ 0 Compare points matched by topology    
+ 29 Matched primary inputs, black-box outputs    
+ 0(2) Unmatched reference(implementation) compare points    
+ 0(0) Unmatched reference(implementation) primary inputs, black-box outputs    
+----------------------------------------------------------------------------------------    
+Unmatched Objects                                                        REF        IMPL    
+----------------------------------------------------------------------------------------    
+ Registers                                                                 0           2    
+   Clock-gate LAT                                                          0           2    
+****************************************************************************************
+
+Status:  Verifying...
+
+********************************* Verification Results *********************************
+Verification SUCCEEDED
+----------------------
+ Reference design: r:/WORK/Top_module
+ Implementation design: i:/WORK/Top_module
+ 56 Passing compare points
+----------------------------------------------------------------------------------------
+Matched Compare Points     BBPin    Loop   BBNet     Cut    Port     DFF     LAT   TOTAL
+----------------------------------------------------------------------------------------
+Passing (equivalent)           0       0       0       0      29      27       0      56
+Failing (not equivalent)       0       0       0       0       0       0       0       0
+****************************************************************************************
+1
+if {!$successful} {
+diagnose
+analyze_points -failing
+}
+report_status > formality_verification_result.rpt
+fm_shell (verify)> start_gui
+1
+fm_shell (verify)> exit
+
+Maximum memory usage for this session: 506 MB
+CPU usage for this session: 10.87 seconds ( 0.00 hours )
+Current time: Sun Dec 27 19:51:25 2026
+Elapsed time: 561 seconds ( 0.16 hours )
+
+Thank you for using Formality (R)!

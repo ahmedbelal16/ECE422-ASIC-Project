@@ -1,0 +1,53 @@
+ 
+****************************************
+Report : power
+        -analysis_effort low
+Design : Top_module
+Version: O-2018.06-SP1
+Date   : Fri Dec 25 01:27:21 2026
+****************************************
+
+
+Library(s) Used:
+
+    NangateOpenCellLibrary_ss0p95v125c (File: /home/ICer/ASIC/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95v125c.db)
+
+
+Operating Conditions: slow   Library: NangateOpenCellLibrary_ss0p95v125c
+Wire Load Model Mode: top
+
+Design        Wire Load Model            Library
+------------------------------------------------
+Top_module             5K_hvratio_1_1    NangateOpenCellLibrary_ss0p95v125c
+
+
+Global Operating Voltage = 0.95 
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000ff
+    Time Units = 1ns
+    Dynamic Power Units = 1uW    (derived from V,C,T units)
+    Leakage Power Units = 1nW
+
+
+  Cell Internal Power  = 103.1738 uW   (85%)
+  Net Switching Power  =  18.1636 uW   (15%)
+                         ---------
+Total Dynamic Power    = 121.3373 uW  (100%)
+
+Cell Leakage Power     =   3.4925 uW
+
+
+                 Internal         Switching           Leakage            Total
+Power Group      Power            Power               Power              Power   (   %    )  Attrs
+--------------------------------------------------------------------------------------------------
+io_pad             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+memory             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+black_box          0.0000            0.0000            0.0000            0.0000  (   0.00%)
+clock_network      0.0000            0.0000            0.0000            0.0000  (   0.00%)
+register          86.9967            1.8275        1.4473e+03           90.2715  (  72.32%)
+sequential         0.0000            0.0000            0.0000            0.0000  (   0.00%)
+combinational     16.1771           16.3361        2.0452e+03           34.5583  (  27.68%)
+--------------------------------------------------------------------------------------------------
+Total            103.1738 uW        18.1636 uW     3.4925e+03 nW       124.8298 uW
+1

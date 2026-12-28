@@ -1,0 +1,517 @@
+
+                           Design Compiler Graphical 
+                                 DC Ultra (TM)
+                                  DFTMAX (TM)
+                              Power Compiler (TM)
+                                 DesignWare (R)
+                                 DC Expert (TM)
+                               Design Vision (TM)
+                               HDL Compiler (TM)
+                               VHDL Compiler (TM)
+                                  DFT Compiler
+                               Design Compiler(R)
+
+               Version O-2018.06-SP1 for linux64 - Jul 19, 2018 
+
+                    Copyright (c) 1988 - 2018 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+            or distribution of this software is strictly prohibited.
+Initializing...
+Initializing gui preferences from file  /home/ICer/.synopsys_dv_prefs.tcl
+set design Top_module
+Top_module
+set_app_var search_path "/home/ICer/ASIC/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM ../rtl"
+/home/ICer/ASIC/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM ../rtl
+########################### target/link library #############################
+set_app_var link_library "* NangateOpenCellLibrary_ss0p95v125c.db"
+* NangateOpenCellLibrary_ss0p95v125c.db
+set_app_var target_library "NangateOpenCellLibrary_ss0p95v125c.db"
+NangateOpenCellLibrary_ss0p95v125c.db
+define_design_lib work -path ./work
+1
+analyze -library work -format verilog {parity_gen.v TX.v RX.v Top_module.v}
+Running PRESTO HDLC
+Compiling source file ../rtl/parity_gen.v
+Compiling source file ../rtl/TX.v
+Compiling source file ../rtl/RX.v
+Compiling source file ../rtl/Top_module.v
+Presto compilation completed successfully.
+Loading db file '/home/ICer/ASIC/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95v125c.db'
+1
+elaborate $design -lib work
+Loading db file '/home/synopsys/syn/O-2018.06-SP1/libraries/syn/gtech.db'
+Loading db file '/home/synopsys/syn/O-2018.06-SP1/libraries/syn/standard.sldb'
+  Loading link library 'NangateOpenCellLibrary_ss0p95v125c'
+  Loading link library 'gtech'
+Running PRESTO HDLC
+Presto compilation completed successfully.
+Elaborated 1 design.
+Current design is now 'Top_module'.
+Information: Building the design 'TX'. (HDL-193)
+
+Statistics for case statements in always block at line 36 in file
+	'../rtl/TX.v'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            42            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine TX line 21 in file
+		'../rtl/TX.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|  current_state_reg  | Flip-flop |   2   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+	in routine TX line 29 in file
+		'../rtl/TX.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|      data_reg       | Flip-flop |  11   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Information: Building the design 'RX'. (HDL-193)
+
+Statistics for case statements in always block at line 43 in file
+	'../rtl/RX.v'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            49            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine RX line 23 in file
+		'../rtl/RX.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|    rx_valid_reg     | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|    rx_error_reg     | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|  current_state_reg  | Flip-flop |   2   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+	in routine RX line 36 in file
+		'../rtl/RX.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|     rx_data_reg     | Flip-flop |  11   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Information: Building the design 'parity_gen'. (HDL-193)
+Presto compilation completed successfully.
+1
+current_design $design
+Current design is 'Top_module'.
+{Top_module}
+check_design
+1
+source ./cons/cons.tcl
+1
+report_clock
+Information: Updating graph... (UID-83)
+ 
+****************************************
+Report : clocks
+Design : Top_module
+Version: O-2018.06-SP1
+Date   : Sun Dec 27 19:36:54 2026
+****************************************
+
+Attributes:
+    d - dont_touch_network
+    f - fix_hold
+    p - propagated_clock
+    G - generated_clock
+    g - lib_generated_clock
+
+Clock          Period   Waveform            Attrs     Sources
+--------------------------------------------------------------------------------
+clk              1.70   {0 0.85}                      {clk}
+--------------------------------------------------------------------------------
+1
+check_timing 
+Information: Updating design information... (UID-85)
+
+Information: Checking generated_clocks...
+
+Information: Checking loops...
+
+Information: Checking no_input_delay...
+
+Information: Checking unconstrained_endpoints...
+
+Information: Checking pulse_clock_cell_type...
+
+Information: Checking no_driving_cell...
+
+Information: Checking partial_input_delay...
+1
+report_design
+ 
+****************************************
+Report : design
+Design : Top_module
+Version: O-2018.06-SP1
+Date   : Sun Dec 27 19:36:55 2026
+****************************************
+
+Design allows ideal nets on clock nets.
+
+Library(s) Used:
+
+    gtech (File: /home/synopsys/syn/O-2018.06-SP1/libraries/syn/gtech.db)
+
+Flip-Flop Types:
+
+    No flip-flop types specified.
+
+Latch Types:
+
+    No latch types specified.
+
+Operating Conditions:
+
+
+    Operating Condition Name : slow
+    Library : NangateOpenCellLibrary_ss0p95v125c
+    Process :   1.00
+    Temperature : 125.00
+    Voltage :   0.95
+    Interconnect Model : balanced_tree
+
+Wire Loading Model:
+
+    Selected from the default (area not fully known).
+
+Name           :   5K_hvratio_1_1
+Location       :   NangateOpenCellLibrary_ss0p95v125c
+Resistance     :   0.00357143
+Capacitance    :   0.1774
+Area           :   0
+Slope          :   5
+Fanout   Length   Points Average Cap Std Deviation
+--------------------------------------------------------------
+     1     1.75
+     2     3.94
+     3     6.46
+     4     9.22
+     5    11.91
+     6    14.84
+     7    18.62
+     8    22.67
+     9    25.48
+    11    27.03
+
+
+
+Wire Loading Model Mode: top.
+
+Timing Ranges:
+
+    No timing ranges specified.
+
+Pin Input Delays:
+
+    None specified.
+
+Pin Output Delays:
+
+    None specified.
+
+Disabled Timing Arcs:
+
+    No arcs disabled.
+
+Required Licenses:
+
+    None Required
+
+Design Parameters:
+
+    None specified.
+
+Information: This design contains unmapped logic. (RPT-7)
+1
+link
+
+  Linking design 'Top_module'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  * (4 designs)               /mnt/hgfs/Files/ASIC_Project/syn/Top_module.db, etc
+  NangateOpenCellLibrary_ss0p95v125c (library) /home/ICer/ASIC/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95v125c.db
+
+1
+#Clock gating : use the clock gate cells of the library (CLKGATE)
+set_clock_gating_style -sequential_cell latch -positive_edge_logic {integrated}
+
+Current clock gating style....
+Sequential cell: latch
+Minimum bank bitwidth: 3
+Minimum bank bitwidth for enhanced clock gating: 6
+Maximum fanout: unlimited
+Setup time for clock gate: -
+Hold time for clock gate: -
+Clock gating circuitry (positive edge): integrated
+Clock gating circuitry (negative edge): or
+ Note: inverter between clock gating circuitry 
+       and (negative edge) register clock pin.
+Control point insertion: none
+Control signal for control point: scan_enable
+Observation point insertion: false
+Observation logic depth: 5
+1
+compile_ultra -gate_clock
+Loading db file '/home/synopsys/syn/O-2018.06-SP1/libraries/syn/dw_foundation.sldb'
+Information: Failed to find dw_foundation.sldb in the user defined search_path, load it from 'Synopsys Root'. (UISN-70)
+Warning: DesignWare synthetic library dw_foundation.sldb is added to the synthetic_library in the current command. (UISN-40)
+Information: Performing power optimization. (PWR-850)
+Alib files are up-to-date.
+Information: Failed to find dw_foundation.sldb in the user defined search_path, load it from 'Synopsys Root'. (UISN-70)
+Warning: DesignWare synthetic library dw_foundation.sldb is added to the synthetic_library in the current command. (UISN-40)
+Information: Evaluating DesignWare library utilization. (UISN-27)
+
+============================================================================
+| DesignWare Building Block Library  |         Version         | Available |
+============================================================================
+| Basic DW Building Blocks           | O-2018.06-DWBB_201806.1 |     *     |
+| Licensed DW Building Blocks        | O-2018.06-DWBB_201806.1 |     *     |
+============================================================================
+
+Information: Sequential output inversion is enabled.  SVF file must be used for formal verification. (OPT-1208)
+Information: Uniquified 2 instances of design 'parity_gen'. (OPT-1056)
+  Simplifying Design 'Top_module'
+
+Loaded alib file './alib-52/NangateOpenCellLibrary_ss0p95v125c.db.alib'
+  Building model 'DW01_NAND2'
+Information: Ungrouping hierarchy TX_ins before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy RX_ins before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy TX_ins/parity_ins before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy RX_ins/parity_ins before Pass 1 (OPT-776)
+Information: Ungrouping 4 of 7 hierarchies before Pass 1 (OPT-775)
+Information: State dependent leakage is now switched from on to off.
+
+  Beginning Pass 1 Mapping
+  ------------------------
+  Processing 'Top_module'
+Information: The register 'RX_ins/current_state_reg[1]' is a constant and will be removed. (OPT-1206)
+  Processing 'SNPS_CLOCK_GATE_HIGH_RX'
+  Mapping integrated clock gating circuitry
+  Processing 'SNPS_CLOCK_GATE_HIGH_TX'
+  Mapping integrated clock gating circuitry
+Memory usage for J1 task 117 Mbytes -- main task 117 Mbytes.
+
+  Updating timing information
+Information: Updating design information... (UID-85)
+Information: Skipping clock gating on design SNPS_CLOCK_GATE_HIGH_TX, since there are no registers. (PWR-806)
+Information: Skipping clock gating on design SNPS_CLOCK_GATE_HIGH_RX, since there are no registers. (PWR-806)
+Information: Performing clock-gating on design Top_module. (PWR-730)
+
+  Beginning Mapping Optimizations  (Ultra High effort)
+  -------------------------------
+
+  Beginning Constant Register Removal
+  -----------------------------------
+
+  Beginning Global Optimizations
+  ------------------------------
+  Numerical Synthesis (Phase 1)
+  Numerical Synthesis (Phase 2)
+  Global Optimization (Phase 1)
+  Global Optimization (Phase 2)
+  Global Optimization (Phase 3)
+  Global Optimization (Phase 4)
+  Global Optimization (Phase 5)
+  Global Optimization (Phase 6)
+  Global Optimization (Phase 7)
+  Global Optimization (Phase 8)
+  Global Optimization (Phase 9)
+  Global Optimization (Phase 10)
+  Global Optimization (Phase 11)
+  Global Optimization (Phase 12)
+  Global Optimization (Phase 13)
+  Global Optimization (Phase 14)
+  Global Optimization (Phase 15)
+  Global Optimization (Phase 16)
+  Global Optimization (Phase 17)
+  Global Optimization (Phase 18)
+  Global Optimization (Phase 19)
+  Global Optimization (Phase 20)
+  Global Optimization (Phase 21)
+  Global Optimization (Phase 22)
+  Global Optimization (Phase 23)
+  Global Optimization (Phase 24)
+  Global Optimization (Phase 25)
+  Global Optimization (Phase 26)
+  Global Optimization (Phase 27)
+  Global Optimization (Phase 28)
+  Global Optimization (Phase 29)
+  Global Optimization (Phase 30)
+
+  Beginning Isolate Ports
+  -----------------------
+
+  Beginning Delay Optimization
+  ----------------------------
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:00:02     249.2      0.20       0.7       0.0                           3000.5769
+    0:00:02     275.6      0.07       0.3       0.0                           3573.9355
+    0:00:02     275.6      0.07       0.3       0.0                           3573.9355
+    0:00:02     276.1      0.07       0.3       0.0                           3569.9094
+
+  Beginning WLM Backend Optimization
+  --------------------------------------
+    0:00:02     268.4      0.07       0.3       0.0                           3418.5049
+    0:00:02     270.0      0.07       0.3       0.0                           3443.8057
+    0:00:02     270.0      0.07       0.3       0.0                           3443.8057
+    0:00:02     286.0      0.03       0.1       0.0                           3837.3767
+    0:00:02     286.0      0.03       0.1       0.0                           3837.3767
+    0:00:02     285.4      0.03       0.1       0.0                           3825.9910
+    0:00:02     285.4      0.03       0.1       0.0                           3825.9910
+    0:00:02     295.5      0.00       0.0       0.0                           4023.5681
+    0:00:02     295.5      0.00       0.0       0.0                           4023.5681
+    0:00:02     295.5      0.00       0.0       0.0                           4023.5681
+    0:00:02     295.5      0.00       0.0       0.0                           4023.5681
+    0:00:02     295.5      0.00       0.0       0.0                           4023.5681
+    0:00:02     295.5      0.00       0.0       0.0                           4023.5681
+    0:00:02     295.5      0.00       0.0       0.0                           4023.5681
+    0:00:02     295.5      0.00       0.0       0.0                           4023.5681
+    0:00:02     295.5      0.00       0.0       0.0                           4023.5681
+    0:00:02     295.5      0.00       0.0       0.0                           4023.5681
+    0:00:02     295.5      0.00       0.0       0.0                           4023.5681
+    0:00:02     295.5      0.00       0.0       0.0                           4023.5681
+    0:00:02     295.5      0.00       0.0       0.0                           4023.5681
+    0:00:02     295.5      0.00       0.0       0.0                           4023.5681
+    0:00:02     295.5      0.00       0.0       0.0                           4023.5681
+
+
+  Beginning Leakage Power Optimization  (max_leakage_power 0)
+  ------------------------------------
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:00:02     295.5      0.00       0.0       0.0                           4023.5681
+  Global Optimization (Phase 31)
+  Global Optimization (Phase 32)
+  Global Optimization (Phase 33)
+  Global Optimization (Phase 34)
+  Global Optimization (Phase 35)
+  Global Optimization (Phase 36)
+  Global Optimization (Phase 37)
+  Global Optimization (Phase 38)
+  Global Optimization (Phase 39)
+  Global Optimization (Phase 40)
+  Global Optimization (Phase 41)
+  Global Optimization (Phase 42)
+  Global Optimization (Phase 43)
+  Global Optimization (Phase 44)
+    0:00:02     260.7      0.00       0.0       0.0                           3226.1313
+    0:00:02     260.7      0.00       0.0       0.0                           3226.1313
+    0:00:02     260.7      0.00       0.0       0.0                           3226.1313
+    0:00:02     260.7      0.00       0.0       0.0                           3226.1313
+    0:00:02     260.7      0.00       0.0       0.0                           3226.1313
+    0:00:02     260.7      0.00       0.0       0.0                           3226.1313
+    0:00:02     260.7      0.00       0.0       0.0                           3226.1313
+    0:00:02     260.7      0.00       0.0       0.0                           3226.1313
+    0:00:02     260.7      0.00       0.0       0.0                           3226.1313
+    0:00:02     260.7      0.00       0.0       0.0                           3226.1313
+    0:00:02     260.7      0.00       0.0       0.0                           3226.1313
+    0:00:02     260.7      0.00       0.0       0.0                           3226.1313
+    0:00:02     260.7      0.00       0.0       0.0                           3226.1313
+    0:00:02     260.7      0.00       0.0       0.0                           3226.1313
+    0:00:02     260.7      0.00       0.0       0.0                           3226.1313
+    0:00:02     260.7      0.00       0.0       0.0                           3226.1313
+    0:00:02     260.7      0.00       0.0       0.0                           3226.1313
+    0:00:02     260.7      0.00       0.0       0.0                           3226.1313
+    0:00:02     260.7      0.00       0.0       0.0                           3226.1313
+    0:00:02     260.7      0.00       0.0       0.0                           3226.1313
+    0:00:02     260.7      0.00       0.0       0.0                           3226.1313
+    0:00:02     260.7      0.00       0.0       0.0                           3226.1313
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:00:03     260.7      0.00       0.0       0.0                           3226.1313
+    0:00:03     259.4      0.00       0.0       0.0                           3208.6194
+    0:00:03     259.4      0.00       0.0       0.0                           3208.6194
+    0:00:03     259.4      0.00       0.0       0.0                           3208.6194
+    0:00:03     259.4      0.00       0.0       0.0                           3208.6194
+    0:00:03     259.1      0.00       0.0       0.0                           3198.1440
+    0:00:03     259.1      0.00       0.0       0.0                           3198.1440
+    0:00:03     259.1      0.00       0.0       0.0                           3198.1440
+    0:00:03     259.1      0.00       0.0       0.0                           3198.1440
+    0:00:03     258.6      0.00       0.0       0.0                           3186.7585
+Loading db file '/home/ICer/ASIC/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95v125c.db'
+
+
+Note: Symbol # after min delay cost means estimated hold TNS across all active scenarios 
+
+
+  Optimization Complete
+  ---------------------
+Information: State dependent leakage is now switched from off to on.
+Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
+1
+report_area > ./reports/synth_area.rpt
+report_cell > ./reports/synth_cells.rpt
+report_qor > ./reports/synth_qor.rpt
+report_resources > ./reports/synth_resources.rpt
+report_timing -max_paths 10 > ./reports/synth_timing.rpt
+report_power > ./reports/synth_power.rpt
+report_timing -delay_type min > ./reports/synth_timing_hold.rpt
+report_clock_gating > ./reports/synth_clk_gating.rpt
+define_name_rules no_case -case_insensitive
+1
+change_names -rule no_case -hierarchy
+1
+change_names -rule verilog -hierarchy
+1
+#Saves timing constraints (clock, delays, uncertainty, etc.)
+write_sdc outputs/${design}.sdc
+1
+set verilogout_no_tri true
+true
+set verilogout_equation false
+false
+#Saves the synthesized gate-level Verilog netlist
+write -hierarchy -format verilog -output outputs/${design}.v
+Writing verilog file '/mnt/hgfs/Files/ASIC_Project/syn/outputs/Top_module.v'.
+1
+#Saves the synthesized design in Synopsys DDC format
+write -f ddc -hierarchy -output outputs/${design}.ddc
+Writing ddc file 'outputs/Top_module.ddc'.
+1
+#Timing delay information
+write_sdf outputs/${design}.sdf
+Information: Annotated 'cell' delays are assumed to include load delay. (UID-282)
+Information: Writing timing information to file '/mnt/hgfs/Files/ASIC_Project/syn/outputs/Top_module.sdf'. (WT-3)
+1
+start_gui
+Current design is 'Top_module'.
+4.1
+4.1
+dc_shell> dc_shell> Current design is 'Top_module'.
+Loading db file '/home/synopsys/syn/O-2018.06-SP1/libraries/syn/generic.sdb'
+dc_shell> exit
+
+Memory usage for main task 156 Mbytes.
+Memory usage for this session 156 Mbytes.
+CPU usage for this session 30 seconds ( 0.01 hours ).
+
+Thank you...

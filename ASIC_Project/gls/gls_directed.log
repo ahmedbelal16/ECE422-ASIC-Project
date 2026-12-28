@@ -1,0 +1,462 @@
+# //  Questa Sim-64
+# //  Version 10.7c linux_x86_64 Aug 17 2018
+# //
+# //  Copyright 1991-2018 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  QuestaSim and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# do run_gls.do
+# ** Warning: (vlib-34) Library already exists at "work".
+# /home/ICer/ASIC/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Verilog/NangateOpenCellLibrary.v
+# QuestaSim-64 vlog 10.7c Compiler 2018.08 Aug 17 2018
+# Start time: 20:13:54 on Dec 27,2026
+# vlog -reportprogress 300 -timescale 1ns/1ps NangateOpenCellLibrary_gls.v 
+# -- Compiling module AND2_X1
+# -- Compiling module AND2_X2
+# -- Compiling module AND2_X4
+# -- Compiling module AND3_X1
+# -- Compiling module AND3_X2
+# -- Compiling module AND3_X4
+# -- Compiling module AND4_X1
+# -- Compiling module AND4_X2
+# -- Compiling module AND4_X4
+# -- Compiling module ANTENNA_X1
+# -- Compiling module AOI211_X1
+# -- Compiling module AOI211_X2
+# -- Compiling module AOI211_X4
+# -- Compiling module AOI21_X1
+# -- Compiling module AOI21_X2
+# -- Compiling module AOI21_X4
+# -- Compiling module AOI221_X1
+# -- Compiling module AOI221_X2
+# -- Compiling module AOI221_X4
+# -- Compiling module AOI222_X1
+# -- Compiling module AOI222_X2
+# -- Compiling module AOI222_X4
+# -- Compiling module AOI22_X1
+# -- Compiling module AOI22_X2
+# -- Compiling module AOI22_X4
+# -- Compiling module BUF_X1
+# -- Compiling module BUF_X16
+# -- Compiling module BUF_X2
+# -- Compiling module BUF_X32
+# -- Compiling module BUF_X4
+# -- Compiling module BUF_X8
+# -- Compiling module CLKBUF_X1
+# -- Compiling module CLKBUF_X2
+# -- Compiling module CLKBUF_X3
+# -- Compiling UDP seq_CLKGATETST_X1
+# -- Compiling module CLKGATETST_X1
+# -- Compiling UDP seq_CLKGATETST_X2
+# -- Compiling module CLKGATETST_X2
+# -- Compiling UDP seq_CLKGATETST_X4
+# -- Compiling module CLKGATETST_X4
+# -- Compiling UDP seq_CLKGATETST_X8
+# -- Compiling module CLKGATETST_X8
+# -- Compiling UDP seq_CLKGATE_X1
+# -- Compiling module CLKGATE_X1
+# -- Compiling UDP seq_CLKGATE_X2
+# -- Compiling module CLKGATE_X2
+# -- Compiling UDP seq_CLKGATE_X4
+# -- Compiling module CLKGATE_X4
+# -- Compiling UDP seq_CLKGATE_X8
+# -- Compiling module CLKGATE_X8
+# -- Compiling UDP seq_DFFRS_X1
+# -- Compiling module DFFRS_X1
+# -- Compiling UDP seq_DFFRS_X2
+# -- Compiling module DFFRS_X2
+# -- Compiling UDP seq_DFFR_X1
+# -- Compiling module DFFR_X1
+# -- Compiling UDP seq_DFFR_X2
+# -- Compiling module DFFR_X2
+# -- Compiling UDP seq_DFFS_X1
+# -- Compiling module DFFS_X1
+# -- Compiling UDP seq_DFFS_X2
+# -- Compiling module DFFS_X2
+# -- Compiling UDP seq_DFF_X1
+# -- Compiling module DFF_X1
+# -- Compiling UDP seq_DFF_X2
+# -- Compiling module DFF_X2
+# -- Compiling UDP seq_DLH_X1
+# -- Compiling module DLH_X1
+# -- Compiling UDP seq_DLH_X2
+# -- Compiling module DLH_X2
+# -- Compiling UDP seq_DLL_X1
+# -- Compiling module DLL_X1
+# -- Compiling UDP seq_DLL_X2
+# -- Compiling module DLL_X2
+# -- Compiling module FA_X1
+# -- Compiling module FILLCELL_X1
+# -- Compiling module FILLCELL_X2
+# -- Compiling module FILLCELL_X4
+# -- Compiling module FILLCELL_X8
+# -- Compiling module FILLCELL_X16
+# -- Compiling module FILLCELL_X32
+# -- Compiling module HA_X1
+# -- Compiling module INV_X1
+# -- Compiling module INV_X16
+# -- Compiling module INV_X2
+# -- Compiling module INV_X32
+# -- Compiling module INV_X4
+# -- Compiling module INV_X8
+# -- Compiling module LOGIC0_X1
+# -- Compiling module LOGIC1_X1
+# -- Compiling module MUX2_X1
+# -- Compiling module MUX2_X2
+# -- Compiling module NAND2_X1
+# -- Compiling module NAND2_X2
+# -- Compiling module NAND2_X4
+# -- Compiling module NAND3_X1
+# -- Compiling module NAND3_X2
+# -- Compiling module NAND3_X4
+# -- Compiling module NAND4_X1
+# -- Compiling module NAND4_X2
+# -- Compiling module NAND4_X4
+# -- Compiling module NOR2_X1
+# -- Compiling module NOR2_X2
+# -- Compiling module NOR2_X4
+# -- Compiling module NOR3_X1
+# -- Compiling module NOR3_X2
+# -- Compiling module NOR3_X4
+# -- Compiling module NOR4_X1
+# -- Compiling module NOR4_X2
+# -- Compiling module NOR4_X4
+# -- Compiling module OAI211_X1
+# -- Compiling module OAI211_X2
+# -- Compiling module OAI211_X4
+# -- Compiling module OAI21_X1
+# -- Compiling module OAI21_X2
+# -- Compiling module OAI21_X4
+# -- Compiling module OAI221_X1
+# -- Compiling module OAI221_X2
+# -- Compiling module OAI221_X4
+# -- Compiling module OAI222_X1
+# -- Compiling module OAI222_X2
+# -- Compiling module OAI222_X4
+# -- Compiling module OAI22_X1
+# -- Compiling module OAI22_X2
+# -- Compiling module OAI22_X4
+# -- Compiling module OAI33_X1
+# -- Compiling module OR2_X1
+# -- Compiling module OR2_X2
+# -- Compiling module OR2_X4
+# -- Compiling module OR3_X1
+# -- Compiling module OR3_X2
+# -- Compiling module OR3_X4
+# -- Compiling module OR4_X1
+# -- Compiling module OR4_X2
+# -- Compiling module OR4_X4
+# -- Compiling UDP seq_SDFFRS_X1
+# -- Compiling module SDFFRS_X1
+# -- Compiling UDP seq_SDFFRS_X2
+# -- Compiling module SDFFRS_X2
+# -- Compiling UDP seq_SDFFR_X1
+# -- Compiling module SDFFR_X1
+# -- Compiling UDP seq_SDFFR_X2
+# -- Compiling module SDFFR_X2
+# -- Compiling UDP seq_SDFFS_X1
+# -- Compiling module SDFFS_X1
+# -- Compiling UDP seq_SDFFS_X2
+# -- Compiling module SDFFS_X2
+# -- Compiling UDP seq_SDFF_X1
+# -- Compiling module SDFF_X1
+# -- Compiling UDP seq_SDFF_X2
+# -- Compiling module SDFF_X2
+# -- Compiling module TBUF_X1
+# -- Compiling module TBUF_X16
+# -- Compiling module TBUF_X2
+# -- Compiling module TBUF_X4
+# -- Compiling module TBUF_X8
+# -- Compiling module TINV_X1
+# -- Compiling UDP seq_TLAT_X1
+# -- Compiling module TLAT_X1
+# -- Compiling module XNOR2_X1
+# -- Compiling module XNOR2_X2
+# -- Compiling module XOR2_X1
+# -- Compiling module XOR2_X2
+# -- Compiling UDP ng_xbuf
+# 
+# Top level modules:
+# 	AND2_X1
+# 	AND2_X2
+# 	AND2_X4
+# 	AND3_X1
+# 	AND3_X2
+# 	AND3_X4
+# 	AND4_X1
+# 	AND4_X2
+# 	AND4_X4
+# 	ANTENNA_X1
+# 	AOI211_X1
+# 	AOI211_X2
+# 	AOI211_X4
+# 	AOI21_X1
+# 	AOI21_X2
+# 	AOI21_X4
+# 	AOI221_X1
+# 	AOI221_X2
+# 	AOI221_X4
+# 	AOI222_X1
+# 	AOI222_X2
+# 	AOI222_X4
+# 	AOI22_X1
+# 	AOI22_X2
+# 	AOI22_X4
+# 	BUF_X1
+# 	BUF_X16
+# 	BUF_X2
+# 	BUF_X32
+# 	BUF_X4
+# 	BUF_X8
+# 	CLKBUF_X1
+# 	CLKBUF_X2
+# 	CLKBUF_X3
+# 	CLKGATETST_X1
+# 	CLKGATETST_X2
+# 	CLKGATETST_X4
+# 	CLKGATETST_X8
+# 	CLKGATE_X1
+# 	CLKGATE_X2
+# 	CLKGATE_X4
+# 	CLKGATE_X8
+# 	DFFRS_X1
+# 	DFFRS_X2
+# 	DFFR_X1
+# 	DFFR_X2
+# 	DFFS_X1
+# 	DFFS_X2
+# 	DFF_X1
+# 	DFF_X2
+# 	DLH_X1
+# 	DLH_X2
+# 	DLL_X1
+# 	DLL_X2
+# 	FA_X1
+# 	FILLCELL_X1
+# 	FILLCELL_X2
+# 	FILLCELL_X4
+# 	FILLCELL_X8
+# 	FILLCELL_X16
+# 	FILLCELL_X32
+# 	HA_X1
+# 	INV_X1
+# 	INV_X16
+# 	INV_X2
+# 	INV_X32
+# 	INV_X4
+# 	INV_X8
+# 	LOGIC0_X1
+# 	LOGIC1_X1
+# 	MUX2_X1
+# 	MUX2_X2
+# 	NAND2_X1
+# 	NAND2_X2
+# 	NAND2_X4
+# 	NAND3_X1
+# 	NAND3_X2
+# 	NAND3_X4
+# 	NAND4_X1
+# 	NAND4_X2
+# 	NAND4_X4
+# 	NOR2_X1
+# 	NOR2_X2
+# 	NOR2_X4
+# 	NOR3_X1
+# 	NOR3_X2
+# 	NOR3_X4
+# 	NOR4_X1
+# 	NOR4_X2
+# 	NOR4_X4
+# 	OAI211_X1
+# 	OAI211_X2
+# 	OAI211_X4
+# 	OAI21_X1
+# 	OAI21_X2
+# 	OAI21_X4
+# 	OAI221_X1
+# 	OAI221_X2
+# 	OAI221_X4
+# 	OAI222_X1
+# 	OAI222_X2
+# 	OAI222_X4
+# 	OAI22_X1
+# 	OAI22_X2
+# 	OAI22_X4
+# 	OAI33_X1
+# 	OR2_X1
+# 	OR2_X2
+# 	OR2_X4
+# 	OR3_X1
+# 	OR3_X2
+# 	OR3_X4
+# 	OR4_X1
+# 	OR4_X2
+# 	OR4_X4
+# 	SDFFRS_X1
+# 	SDFFRS_X2
+# 	SDFFR_X1
+# 	SDFFR_X2
+# 	SDFFS_X1
+# 	SDFFS_X2
+# 	SDFF_X1
+# 	SDFF_X2
+# 	TBUF_X1
+# 	TBUF_X16
+# 	TBUF_X2
+# 	TBUF_X4
+# 	TBUF_X8
+# 	TINV_X1
+# 	TLAT_X1
+# 	XNOR2_X1
+# 	XNOR2_X2
+# 	XOR2_X1
+# 	XOR2_X2
+# End time: 20:14:02 on Dec 27,2026, Elapsed time: 0:00:08
+# Errors: 0, Warnings: 0
+# QuestaSim-64 vlog 10.7c Compiler 2018.08 Aug 17 2018
+# Start time: 20:14:03 on Dec 27,2026
+# vlog -reportprogress 300 -timescale 1ns/1ps ../syn/outputs/Top_module.v 
+# -- Compiling module SNPS_CLOCK_GATE_HIGH_TX
+# -- Compiling module SNPS_CLOCK_GATE_HIGH_RX
+# -- Compiling module Top_module
+# 
+# Top level modules:
+# 	Top_module
+# End time: 20:14:04 on Dec 27,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# QuestaSim-64 vlog 10.7c Compiler 2018.08 Aug 17 2018
+# Start time: 20:14:04 on Dec 27,2026
+# vlog -reportprogress 300 Top_module_tb.v 
+# -- Compiling module Top_module_tb
+# 
+# Top level modules:
+# 	Top_module_tb
+# End time: 20:14:04 on Dec 27,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim -voptargs="+acc" -sdfmax "/Top_module_tb/Top_module_ins=../syn/outputs/Top_module.sdf" work.Top_module_tb 
+# Start time: 20:14:04 on Dec 27,2026
+# ** Note: (vsim-8009) Loading existing optimized design _opt1
+# Loading work.Top_module_tb(fast)
+# Loading work.Top_module(fast)
+# Loading work.SNPS_CLOCK_GATE_HIGH_TX(fast)
+# Loading work.CLKGATE_X1(fast)
+# Loading work.SNPS_CLOCK_GATE_HIGH_RX(fast)
+# Loading work.DFFR_X1(fast)
+# Loading work.DFFRS_X1(fast)
+# Loading work.NAND2_X1(fast)
+# Loading work.INV_X1(fast)
+# Loading work.OAI21_X2(fast)
+# Loading work.XNOR2_X2(fast)
+# Loading work.INV_X2(fast)
+# Loading work.XNOR2_X1(fast)
+# Loading work.OAI21_X1(fast)
+# Loading work.NOR2_X1(fast)
+# Loading work.AND2_X1(fast)
+# Loading work.XOR2_X1(fast)
+# Loading work.NOR2_X2(fast)
+# Loading work.NAND3_X1(fast)
+# Loading work.AND3_X1(fast)
+# Loading work.OR2_X1(fast)
+# Loading work.CLKBUF_X1(fast)
+# Loading work.AND4_X1(fast)
+# Loading work.NOR4_X1(fast)
+# Loading work.NAND4_X1(fast)
+# Loading instances from ../syn/outputs/Top_module.sdf
+# Loading timing data from ../syn/outputs/Top_module.sdf
+# ** Warning: (vsim-3448) ../syn/outputs/Top_module.sdf(1274): Setting negative specify check constraint (-173 ps) to zero.
+# ** Warning: (vsim-8756) Instance 'Top_module_tb.Top_module_ins.RX_ins_rx_error_reg' - Negative timing check limits detected in simulation with cells modeled without delayed copies of data or reference signals.
+#    Time: 0 ps  Iteration: 0  Instance: /Top_module_tb File: NangateOpenCellLibrary_gls.v Line: 1473
+# ** Warning: (vsim-3448) ../syn/outputs/Top_module.sdf(1276): Setting negative specify check constraint (-206 ps) to zero.
+# ** Warning: (vsim-3448) ../syn/outputs/Top_module.sdf(1302): Setting negative specify check constraint (-192 ps) to zero.
+# ** Warning: (vsim-3448) ../syn/outputs/Top_module.sdf(1328): Setting negative specify check constraint (-192 ps) to zero.
+# ** Warning: (vsim-3448) ../syn/outputs/Top_module.sdf(1354): Setting negative specify check constraint (-192 ps) to zero.
+# ** Warning: (vsim-3448) ../syn/outputs/Top_module.sdf(1380): Setting negative specify check constraint (-192 ps) to zero.
+# ** Warning: (vsim-3448) ../syn/outputs/Top_module.sdf(1406): Setting negative specify check constraint (-192 ps) to zero.
+# ** Warning: (vsim-3448) ../syn/outputs/Top_module.sdf(1432): Setting negative specify check constraint (-192 ps) to zero.
+# ** Warning: (vsim-3448) ../syn/outputs/Top_module.sdf(1458): Setting negative specify check constraint (-192 ps) to zero.
+# ** Warning: (vsim-3448) ../syn/outputs/Top_module.sdf(1484): Setting negative specify check constraint (-192 ps) to zero.
+# ** Warning: (vsim-3448) ../syn/outputs/Top_module.sdf(1510): Setting negative specify check constraint (-192 ps) to zero.
+# ** Warning: (vsim-3448) ../syn/outputs/Top_module.sdf(1536): Setting negative specify check constraint (-192 ps) to zero.
+# ** Warning: (vsim-3448) ../syn/outputs/Top_module.sdf(1562): Setting negative specify check constraint (-192 ps) to zero.
+# ** Warning: (vsim-3448) ../syn/outputs/Top_module.sdf(1588): Setting negative specify check constraint (-192 ps) to zero.
+# ** Warning: (vsim-3448) ../syn/outputs/Top_module.sdf(1614): Setting negative specify check constraint (-192 ps) to zero.
+# ** Warning: (vsim-3448) ../syn/outputs/Top_module.sdf(1640): Setting negative specify check constraint (-192 ps) to zero.
+# ** Warning: (vsim-3448) ../syn/outputs/Top_module.sdf(1666): Setting negative specify check constraint (-192 ps) to zero.
+# ** Warning: (vsim-3448) ../syn/outputs/Top_module.sdf(1692): Setting negative specify check constraint (-192 ps) to zero.
+# ** Warning: (vsim-3448) ../syn/outputs/Top_module.sdf(1718): Setting negative specify check constraint (-192 ps) to zero.
+# ** Warning: (vsim-3448) ../syn/outputs/Top_module.sdf(1744): Setting negative specify check constraint (-192 ps) to zero.
+# ** Warning: (vsim-3448) ../syn/outputs/Top_module.sdf(1770): Setting negative specify check constraint (-192 ps) to zero.
+# ** Warning: (vsim-3448) ../syn/outputs/Top_module.sdf(1796): Setting negative specify check constraint (-192 ps) to zero.
+# ** Warning: (vsim-3448) ../syn/outputs/Top_module.sdf(1822): Setting negative specify check constraint (-192 ps) to zero.
+# ** Warning: (vsim-3448) ../syn/outputs/Top_module.sdf(1848): Setting negative specify check constraint (-192 ps) to zero.
+# ** Warning: (vsim-3448) ../syn/outputs/Top_module.sdf(1874): Setting negative specify check constraint (-192 ps) to zero.
+# ** Warning: (vsim-3448) ../syn/outputs/Top_module.sdf(1900): Setting negative specify check constraint (-192 ps) to zero.
+# ** Warning: (vsim-3448) ../syn/outputs/Top_module.sdf(1926): Setting negative specify check constraint (-192 ps) to zero.
+# ** Warning: (vsim-3448) ../syn/outputs/Top_module.sdf(1952): Setting negative specify check constraint (-192 ps) to zero.
+# ** Note: (vsim-3587) SDF Backannotation Successfully Completed.
+#    Time: 0 ps  Iteration: 0  Instance: /Top_module_tb File: Top_module_tb.v
+# ---------- TX1 : clean packet, data = 123 ----------
+# TX OK    : tx_link_out = 7ebe , tx_busy = 1
+# TX OK    : tx_link_out = 1234 , tx_busy = 1
+# TX OK    : tx_link_out = 0000 , tx_busy = 0
+# ---------- TX2 : payload = header, data = 7EB ----------
+# TX OK    : tx_link_out = 7ebe , tx_busy = 1
+# TX OK    : tx_link_out = 7ebe , tx_busy = 1
+# TX OK    : tx_link_out = 0000 , tx_busy = 0
+# ---------- TX3 : data = 000 ----------
+# TX OK    : tx_link_out = 7ebe , tx_busy = 1
+# TX OK    : tx_link_out = 0000 , tx_busy = 1
+# TX OK    : tx_link_out = 0000 , tx_busy = 0
+# ---------- TX4 : back-to-back, 456 then 2AA ----------
+# TX OK    : tx_link_out = 7ebe , tx_busy = 1
+# TX OK    : tx_link_out = 456c , tx_busy = 1
+# TX OK    : tx_link_out = 7ebe , tx_busy = 1
+# TX OK    : tx_link_out = 2aa2 , tx_busy = 1
+# TX OK    : tx_link_out = 0000 , tx_busy = 0
+# ---------- RX1 : clean packet (7EBE , 1234) ----------
+# RX OK    : rx_valid = 1 , rx_error = 0 , rx_data = 000
+# RX OK    : rx_valid = 1 , rx_error = 0 , rx_data = 123
+# RX OK    : rx_valid = 0 , rx_error = 0 , rx_data = 123
+# ---------- RX2 : 1-bit error in header (7CBE , 1234) ----------
+# RX OK    : rx_valid = 0 , rx_error = 1 , rx_data = 123
+# RX OK    : rx_valid = 0 , rx_error = 0 , rx_data = 123
+# RX OK    : rx_valid = 0 , rx_error = 0 , rx_data = 123
+# ---------- RX3 : 1-bit error in payload (7EBE , 1235) ----------
+# RX OK    : rx_valid = 1 , rx_error = 0 , rx_data = 123
+# RX OK    : rx_valid = 0 , rx_error = 1 , rx_data = 123
+# RX OK    : rx_valid = 0 , rx_error = 0 , rx_data = 123
+# ---------- RX4 : 2-bit error in header (7EBD , 1234) ----------
+# RX OK    : rx_valid = 0 , rx_error = 1 , rx_data = 123
+# RX OK    : rx_valid = 0 , rx_error = 0 , rx_data = 123
+# RX OK    : rx_valid = 0 , rx_error = 0 , rx_data = 123
+# ---------- RX5 : 2-bit error in payload (7EBE , 1035) ----------
+# RX OK    : rx_valid = 1 , rx_error = 0 , rx_data = 123
+# RX OK    : rx_valid = 0 , rx_error = 1 , rx_data = 103
+# RX OK    : rx_valid = 0 , rx_error = 0 , rx_data = 103
+# ---------- RX6 : payload = header (7EBE , 7EBE) ----------
+# RX OK    : rx_valid = 1 , rx_error = 0 , rx_data = 103
+# RX OK    : rx_valid = 1 , rx_error = 0 , rx_data = 7eb
+# RX OK    : rx_valid = 0 , rx_error = 0 , rx_data = 7eb
+# ====================================================
+#  TEST PASSED : 32 / 32 checks OK
+# ====================================================
+# ** Note: $stop    : Top_module_tb.v(276)
+#    Time: 400 ns  Iteration: 1  Instance: /Top_module_tb
+# Break in Module Top_module_tb at Top_module_tb.v line 276
+# 0 ps
+# 420 ns
+wave zoom range 34ns 37ns
+# {34 ns} {37 ns}
+wave zoom range 134ns 137ns
+# {134 ns} {137 ns}
+wave zoom range 174ns 177ns
+# {174 ns} {177 ns}
+# End time: 20:18:35 on Dec 27,2026, Elapsed time: 0:04:31
+# Errors: 0, Warnings: 29

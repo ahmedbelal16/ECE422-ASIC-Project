@@ -1,0 +1,22 @@
+**************************************************
+Report         : status
+
+Reference      : r:/WORK/Top_module
+Implementation : i:/WORK/Top_module
+Version        : O-2018.06-SP1
+Date           : Sun Dec 27 19:42:10 2026
+**************************************************
+
+********************************* Verification Results *********************************
+Verification SUCCEEDED
+----------------------
+ Reference design: r:/WORK/Top_module
+ Implementation design: i:/WORK/Top_module
+ 56 Passing compare points
+----------------------------------------------------------------------------------------
+Matched Compare Points     BBPin    Loop   BBNet     Cut    Port     DFF     LAT   TOTAL
+----------------------------------------------------------------------------------------
+Passing (equivalent)           0       0       0       0      29      27       0      56
+Failing (not equivalent)       0       0       0       0       0       0       0       0
+****************************************************************************************
+1

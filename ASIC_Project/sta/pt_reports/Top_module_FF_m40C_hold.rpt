@@ -1,0 +1,319 @@
+****************************************
+Report : timing
+	-path_type full
+	-delay_type min
+	-slack_lesser_than 10.00
+	-max_paths 10
+	-sort_by slack
+Design : Top_module
+Version: O-2018.06-SP1
+Date   : Sun Dec 27 22:02:27 2026
+****************************************
+
+
+  Startpoint: RX_ins_current_state_reg_0_
+               (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: RX_ins_clk_gate_rx_data_reg/latch
+               (rising clock gating-check end-point clocked by clk)
+  Path Group: **clock_gating_default**
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  RX_ins_current_state_reg_0_/CK (DFFR_X1)                0.00       0.00 r
+  RX_ins_current_state_reg_0_/Q (DFFR_X1)                 0.04       0.04 f
+  RX_ins_clk_gate_rx_data_reg/latch/E (CLKGATE_X1)        0.01       0.05 f
+  data arrival time                                                  0.05
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock reconvergence pessimism                           0.00       0.00
+  clock uncertainty                                       0.35       0.35
+  RX_ins_clk_gate_rx_data_reg/latch/CK (CLKGATE_X1)                  0.35 r
+  clock gating hold time                                 -0.00       0.35
+  data required time                                                 0.35
+  ------------------------------------------------------------------------------
+  data required time                                                 0.35
+  data arrival time                                                 -0.05
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.29
+
+
+  Startpoint: TX_ins_current_state_reg_0_
+               (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: TX_ins_current_state_reg_0_
+               (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  TX_ins_current_state_reg_0_/CK (DFFR_X1)                0.00       0.00 r
+  TX_ins_current_state_reg_0_/QN (DFFR_X1)                0.03       0.03 f
+  U152/ZN (AND2_X1)                                       0.03       0.06 f
+  TX_ins_current_state_reg_0_/D (DFFR_X1)                 0.01       0.07 f
+  data arrival time                                                  0.07
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock reconvergence pessimism                           0.00       0.00
+  clock uncertainty                                       0.35       0.35
+  TX_ins_current_state_reg_0_/CK (DFFR_X1)                           0.35 r
+  library hold time                                       0.00       0.35
+  data required time                                                 0.35
+  ------------------------------------------------------------------------------
+  data required time                                                 0.35
+  data arrival time                                                 -0.07
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.28
+
+
+  Startpoint: TX_ins_current_state_reg_0_
+               (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: TX_ins_current_state_reg_1_
+               (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  TX_ins_current_state_reg_0_/CK (DFFR_X1)                0.00       0.00 r
+  TX_ins_current_state_reg_0_/QN (DFFR_X1)                0.04       0.04 r
+  U140/ZN (NOR2_X1)                                       0.02       0.06 f
+  TX_ins_current_state_reg_1_/D (DFFR_X1)                 0.01       0.07 f
+  data arrival time                                                  0.07
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock reconvergence pessimism                           0.00       0.00
+  clock uncertainty                                       0.35       0.35
+  TX_ins_current_state_reg_1_/CK (DFFR_X1)                           0.35 r
+  library hold time                                       0.00       0.35
+  data required time                                                 0.35
+  ------------------------------------------------------------------------------
+  data required time                                                 0.35
+  data arrival time                                                 -0.07
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.28
+
+
+  Startpoint: TX_ins_current_state_reg_0_
+               (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: TX_ins_clk_gate_data_reg/latch
+               (rising clock gating-check end-point clocked by clk)
+  Path Group: **clock_gating_default**
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  TX_ins_current_state_reg_0_/CK (DFFR_X1)                0.00       0.00 r
+  TX_ins_current_state_reg_0_/QN (DFFR_X1)                0.03       0.03 f
+  U152/ZN (AND2_X1)                                       0.03       0.06 f
+  TX_ins_clk_gate_data_reg/latch/E (CLKGATE_X1)           0.01       0.07 f
+  data arrival time                                                  0.07
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock reconvergence pessimism                           0.00       0.00
+  clock uncertainty                                       0.35       0.35
+  TX_ins_clk_gate_data_reg/latch/CK (CLKGATE_X1)                     0.35 r
+  clock gating hold time                                 -0.00       0.35
+  data required time                                                 0.35
+  ------------------------------------------------------------------------------
+  data required time                                                 0.35
+  data arrival time                                                 -0.07
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.28
+
+
+  Startpoint: RX_ins_current_state_reg_0_
+               (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: RX_ins_current_state_reg_0_
+               (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  RX_ins_current_state_reg_0_/CK (DFFR_X1)                0.00       0.00 r
+  RX_ins_current_state_reg_0_/Q (DFFR_X1)                 0.04       0.04 r
+  U138/ZN (OR2_X1)                                        0.02       0.07 r
+  U134/ZN (NOR2_X1)                                       0.02       0.09 f
+  RX_ins_current_state_reg_0_/D (DFFR_X1)                 0.01       0.09 f
+  data arrival time                                                  0.09
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock reconvergence pessimism                           0.00       0.00
+  clock uncertainty                                       0.35       0.35
+  RX_ins_current_state_reg_0_/CK (DFFR_X1)                           0.35 r
+  library hold time                                       0.00       0.35
+  data required time                                                 0.35
+  ------------------------------------------------------------------------------
+  data required time                                                 0.35
+  data arrival time                                                 -0.09
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.26
+
+
+  Startpoint: RX_ins_current_state_reg_0_
+               (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: RX_ins_rx_valid_reg
+               (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  RX_ins_current_state_reg_0_/CK (DFFR_X1)                0.00       0.00 r
+  RX_ins_current_state_reg_0_/QN (DFFR_X1)                0.03       0.03 r
+  U120/ZN (NAND2_X1)                                      0.02       0.05 f
+  U119/ZN (AND2_X1)                                       0.02       0.07 f
+  U137/ZN (AND3_X1)                                       0.02       0.10 f
+  RX_ins_rx_valid_reg/D (DFFR_X1)                         0.01       0.11 f
+  data arrival time                                                  0.11
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock reconvergence pessimism                           0.00       0.00
+  clock uncertainty                                       0.35       0.35
+  RX_ins_rx_valid_reg/CK (DFFR_X1)                                   0.35 r
+  library hold time                                       0.00       0.35
+  data required time                                                 0.35
+  ------------------------------------------------------------------------------
+  data required time                                                 0.35
+  data arrival time                                                 -0.11
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.25
+
+
+  Startpoint: rst_n (input port clocked by clk)
+  Endpoint: TX_ins_data_reg_10_
+               (removal check against rising-edge clock clk)
+  Path Group: **async_default**
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    0.34       0.34 r
+  rst_n (in)                                              0.00       0.34 r
+  TX_ins_data_reg_10_/RN (DFFR_X1)                        0.04       0.38 r
+  data arrival time                                                  0.38
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock reconvergence pessimism                           0.00       0.00
+  clock uncertainty                                       0.35       0.35
+  TX_ins_data_reg_10_/CK (DFFR_X1)                                   0.35 r
+  library removal time                                    0.07       0.42
+  data required time                                                 0.42
+  ------------------------------------------------------------------------------
+  data required time                                                 0.42
+  data arrival time                                                 -0.38
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.04
+
+
+  Startpoint: rst_n (input port clocked by clk)
+  Endpoint: TX_ins_data_reg_9_
+               (removal check against rising-edge clock clk)
+  Path Group: **async_default**
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    0.34       0.34 r
+  rst_n (in)                                              0.00       0.34 r
+  TX_ins_data_reg_9_/RN (DFFR_X1)                         0.04       0.38 r
+  data arrival time                                                  0.38
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock reconvergence pessimism                           0.00       0.00
+  clock uncertainty                                       0.35       0.35
+  TX_ins_data_reg_9_/CK (DFFR_X1)                                    0.35 r
+  library removal time                                    0.07       0.42
+  data required time                                                 0.42
+  ------------------------------------------------------------------------------
+  data required time                                                 0.42
+  data arrival time                                                 -0.38
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.04
+
+
+  Startpoint: rst_n (input port clocked by clk)
+  Endpoint: TX_ins_data_reg_8_
+               (removal check against rising-edge clock clk)
+  Path Group: **async_default**
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    0.34       0.34 r
+  rst_n (in)                                              0.00       0.34 r
+  TX_ins_data_reg_8_/RN (DFFR_X1)                         0.04       0.38 r
+  data arrival time                                                  0.38
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock reconvergence pessimism                           0.00       0.00
+  clock uncertainty                                       0.35       0.35
+  TX_ins_data_reg_8_/CK (DFFR_X1)                                    0.35 r
+  library removal time                                    0.07       0.42
+  data required time                                                 0.42
+  ------------------------------------------------------------------------------
+  data required time                                                 0.42
+  data arrival time                                                 -0.38
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.04
+
+
+  Startpoint: rst_n (input port clocked by clk)
+  Endpoint: TX_ins_data_reg_6_
+               (removal check against rising-edge clock clk)
+  Path Group: **async_default**
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    0.34       0.34 r
+  rst_n (in)                                              0.00       0.34 r
+  TX_ins_data_reg_6_/RN (DFFR_X1)                         0.04       0.38 r
+  data arrival time                                                  0.38
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock reconvergence pessimism                           0.00       0.00
+  clock uncertainty                                       0.35       0.35
+  TX_ins_data_reg_6_/CK (DFFR_X1)                                    0.35 r
+  library removal time                                    0.07       0.42
+  data required time                                                 0.42
+  ------------------------------------------------------------------------------
+  data required time                                                 0.42
+  data arrival time                                                 -0.38
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.04
+
+Warning: report_timing has satisfied the max_paths criteria. There are 45 further endpoints which have paths of interest with slack less than    10.00 that were not considered when generating this report. (UITE-502)
+
+1
