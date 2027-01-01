@@ -1,9 +1,5 @@
-%% gen_vectors.m  -  writes test_vectors.txt for the Verilog testbench   (BONUS)
-%
-%  One line per packet, 7 hex fields separated by spaces:
-%     data  exp_codeword  rx_hdr  rx_pay  exp_hdr  exp_pay  exp_rx_data
-%     |---- TX test ---|  |-------------- RX test ------------------|
-%  (see README.txt for the meaning of each field)
+% Writes test_vectors.txt for the automated Verilog testbench
+% Line format: data exp_cw rx_hdr rx_pay exp_hdr exp_pay exp_rx (hexadecimal)
 clear; clc;
 
 [cases, group, names] = build_cases();

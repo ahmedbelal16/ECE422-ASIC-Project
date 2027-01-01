@@ -1,0 +1,43 @@
+Information: Derived library resistance unit is 999.999939 Kohm (Time unit is 1 ns, and Capacitance unit is 0.001000 pF). (DES-028)
+
+****************************************
+Report : read_parasitics /mnt/hgfs/Files/ASIC_Project/pnr/output/Top_module_FF_m40C.rc_fast_-40.spef
+Design : Top_module
+Version: O-2018.06-SP1
+Date   : Fri Jan  1 04:57:15 2027
+****************************************
+
+        0 error(s)
+        Format is SPEF
+        Annotated nets                   :          171
+        Annotated capacitances           :         2542
+        Annotated resistances            :         2371
+        Reduced coupling capacitances    :          305
+        Annotated PI models              :            0
+        Annotated Elmore delays          :            0
+
+****************************************
+Report : annotated_parasitics
+	-check
+	-internal_nets
+	-boundary_nets
+Design : Top_module
+Version: O-2018.06-SP1
+Date   : Fri Jan  1 04:57:15 2027
+****************************************
+
+                    |         |         |         |   RC    |   Not   |
+Net Type            |  Total  | Lumped  |  RC pi  | network |Annotated|
+--------------------+---------+---------+---------+---------+---------+
+Internal nets       |         |         |         |         |         |
+  - Pin to pin nets |     113 |       0 |       0 |     113 |       0 |
+  - Driverless nets |       0 |       0 |       0 |       0 |       0 |
+  - Loadless nets   |      21 |       0 |       0 |       0 |      21 |
+--------------------+---------+---------+---------+---------+---------+
+Boundary/port nets  |         |         |         |         |         |
+  - Pin to pin nets |      58 |       0 |       0 |      58 |       0 |
+  - Driverless nets |       0 |       0 |       0 |       0 |       0 |
+  - Loadless nets   |       0 |       0 |       0 |       0 |       0 |
+--------------------+---------+---------+---------+---------+---------+
+                    |     192 |       0 |       0 |     171 |      21 |
+

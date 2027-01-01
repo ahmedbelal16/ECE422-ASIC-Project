@@ -1,0 +1,82 @@
+Primary Net : VDD    Secondary Net:
+Primary Net : VSS    Secondary Net:
+Loading cell instances...
+Number of Standard Cells: 125
+Number of Macro Cells: 0
+Number of IO Pad Cells: 0
+Loading P/G wires and vias...
+Percentage of routing tracks used by P/G nets 
+=============================================
+       layer |    Shape |  Spacing |    Total
+=============================================
+      metal1 |  11.004% |  22.009% |  33.013% 
+      metal2 |   0.329% |   0.985% |   1.314% 
+      metal3 |   0.499% |   0.599% |   1.099% 
+      metal4 |   0.963% |   2.666% |   3.629% 
+      metal5 |   0.144% |   0.432% |   0.576% 
+      metal6 |   0.217% |   0.435% |   0.652% 
+      metal7 |   1.577% |   4.730% |   6.307% 
+      metal8 |   8.333% |  25.000% |  33.333% 
+      metal9 |   0.000% |   0.000% |   0.000% 
+     metal10 |   0.000% |   0.000% |   0.000% 
+Number of VDD Wires: 69
+Number of VDD Vias: 204
+Number of VSS Wires: 60
+Number of VSS Vias: 176
+Loading RC extraction...
+Power Supply Voltage : 0.950V
+PNA: begin analyzing net VDD...
+PNA: calculating cell instance power...
+Total Power Consumption of Net VDD : 0.089mW
+PNA: connecting instances...
+Total std cells port current : 0.094 mA
+Total hard macro port current : 0.000 mA
+Connect 4 terminals as P/G pads for net: VDD
+PNA: loading power taps...
+PNA: constructing virtual grid...
+Total virtual grid current : 0.000 mA
+Total current: 0.094 mA
+PNA: extracting wires...
+PNA: retrieving RC values...
+PNA: simulating power network...
+Total assigned port current : 0.094 mA
+Total assigned virtual grid current : 0.000 mA
+Network information of net: VDD 
+Number of extracted resistors: 524 
+Number of all nodes: 501 
+Number of pad nodes: 4 
+Number of current sink nodes: 119 
+Number of internal nodes: 497 
+Pad (15.000 22.600) on Layer metal8 Supplies 0.024 mA Current
+Pad (15.000 0.200) on Layer metal8 Supplies 0.024 mA Current
+Pad (7.000 22.600) on Layer metal8 Supplies 0.023 mA Current
+Pad (7.000 0.200) on Layer metal8 Supplies 0.023 mA Current
+Maximum IR Drop for Net VDD: 0.118 mV at (11.360 11.400) on layer metal1
+Power Supply Voltage : 0.950V
+PNA: begin analyzing net VSS...
+PNA: calculating cell instance power...
+Total Power Consumption of Net VSS : 0.089mW
+PNA: connecting instances...
+Total std cells port current : 0.094 mA
+Total hard macro port current : 0.000 mA
+Connect 4 terminals as P/G pads for net: VSS
+PNA: loading power taps...
+PNA: constructing virtual grid...
+Total virtual grid current : 0.000 mA
+Total current: 0.094 mA
+PNA: extracting wires...
+PNA: retrieving RC values...
+PNA: simulating power network...
+Total assigned port current : 0.094 mA
+Total assigned virtual grid current : 0.000 mA
+Network information of net: VSS 
+Number of extracted resistors: 469 
+Number of all nodes: 449 
+Number of pad nodes: 4 
+Number of current sink nodes: 117 
+Number of internal nodes: 445 
+Pad (19.000 22.600) on Layer metal8 Supplies 0.021 mA Current
+Pad (19.000 0.200) on Layer metal8 Supplies 0.021 mA Current
+Pad (11.000 22.600) on Layer metal8 Supplies 0.026 mA Current
+Pad (11.000 0.200) on Layer metal8 Supplies 0.026 mA Current
+Maximum IR Drop for Net VSS: 0.135 mV at (6.990 12.800) on layer metal1

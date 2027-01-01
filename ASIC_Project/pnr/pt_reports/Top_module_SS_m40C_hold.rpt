@@ -1,0 +1,341 @@
+****************************************
+Report : timing
+	-path_type full
+	-delay_type min
+	-slack_lesser_than 10.00
+	-max_paths 10
+	-sort_by slack
+Design : Top_module
+Version: O-2018.06-SP1
+Date   : Fri Jan  1 04:57:08 2027
+****************************************
+
+
+  Startpoint: TX_ins_current_state_reg_1_
+               (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: TX_ins_current_state_reg_1_
+               (rising edge-triggered flip-flop clocked by clk)
+  Last common pin: clk
+  Path Group: clk
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (propagated)                        0.03       0.03
+  TX_ins_current_state_reg_1_/CK (DFFR_X1)                0.00       0.03 r
+  TX_ins_current_state_reg_1_/Q (DFFR_X1)                 0.08 &     0.11 f
+  CTS_copt_h_inst_102/Z (CLKBUF_X1)                       0.02 &     0.14 f
+  CTS_copt_h_inst_103/Z (CLKBUF_X1)                       0.03 &     0.17 f
+  U140/ZN (NOR2_X1)                                       0.03 &     0.19 r
+  TX_ins_current_state_reg_1_/D (DFFR_X1)                 0.00 &     0.19 r
+  data arrival time                                                  0.19
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (propagated)                        0.03       0.03
+  clock reconvergence pessimism                           0.00       0.03
+  clock uncertainty                                       0.08       0.11
+  TX_ins_current_state_reg_1_/CK (DFFR_X1)                           0.11 r
+  library hold time                                       0.02       0.13
+  data required time                                                 0.13
+  ------------------------------------------------------------------------------
+  data required time                                                 0.13
+  data arrival time                                                 -0.19
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.07
+
+
+  Startpoint: RX_ins_current_state_reg_0_
+               (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: RX_ins_clk_gate_rx_data_reg/latch
+               (rising clock gating-check end-point clocked by clk)
+  Last common pin: clk
+  Path Group: **clock_gating_default**
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (propagated)                        0.03       0.03
+  RX_ins_current_state_reg_0_/CK (DFFR_X1)                0.00       0.03 r
+  RX_ins_current_state_reg_0_/Q (DFFR_X1)                 0.09 &     0.12 r
+  CTS_copt_h_inst_99/Z (CLKBUF_X1)                        0.03 &     0.15 r
+  RX_ins_clk_gate_rx_data_reg/latch/E (CLKGATE_X4)        0.00 &     0.15 r
+  data arrival time                                                  0.15
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (propagated)                        0.00       0.00
+  clock reconvergence pessimism                           0.00       0.00
+  clock uncertainty                                       0.08       0.08
+  RX_ins_clk_gate_rx_data_reg/latch/CK (CLKGATE_X4)                  0.08 r
+  clock gating hold time                                  0.00       0.08
+  data required time                                                 0.08
+  ------------------------------------------------------------------------------
+  data required time                                                 0.08
+  data arrival time                                                 -0.15
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.07
+
+
+  Startpoint: RX_ins_current_state_reg_0_
+               (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: RX_ins_rx_valid_reg
+               (rising edge-triggered flip-flop clocked by clk)
+  Last common pin: clk
+  Path Group: clk
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (propagated)                        0.03       0.03
+  RX_ins_current_state_reg_0_/CK (DFFR_X1)                0.00       0.03 r
+  RX_ins_current_state_reg_0_/QN (DFFR_X1)                0.06 &     0.09 r
+  CTS_copt_h_inst_100/Z (CLKBUF_X1)                       0.03 &     0.12 r
+  U120/ZN (NAND2_X1)                                      0.01 &     0.14 f
+  U119/ZN (AND2_X1)                                       0.03 &     0.16 f
+  U137/ZN (AND3_X1)                                       0.03 &     0.19 f
+  RX_ins_rx_valid_reg/D (DFFR_X1)                         0.00 &     0.19 f
+  data arrival time                                                  0.19
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (propagated)                        0.03       0.03
+  clock reconvergence pessimism                           0.00       0.03
+  clock uncertainty                                       0.08       0.11
+  RX_ins_rx_valid_reg/CK (DFFR_X1)                                   0.11 r
+  library hold time                                       0.01       0.12
+  data required time                                                 0.12
+  ------------------------------------------------------------------------------
+  data required time                                                 0.12
+  data arrival time                                                 -0.19
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.07
+
+
+  Startpoint: TX_ins_current_state_reg_0_
+               (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: TX_ins_current_state_reg_0_
+               (rising edge-triggered flip-flop clocked by clk)
+  Last common pin: clk
+  Path Group: clk
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (propagated)                        0.03       0.03
+  TX_ins_current_state_reg_0_/CK (DFFR_X1)                0.00       0.03 r
+  TX_ins_current_state_reg_0_/QN (DFFR_X1)                0.06 &     0.09 f
+  CTS_copt_h_inst_96/Z (CLKBUF_X1)                        0.02 &     0.11 f
+  CTS_copt_h_inst_97/Z (CLKBUF_X1)                        0.02 &     0.14 f
+  CTS_copt_h_inst_95/Z (CLKBUF_X1)                        0.03 &     0.17 f
+  U152/ZN (AND2_X1)                                       0.03 &     0.20 f
+  TX_ins_current_state_reg_0_/D (DFFR_X1)                 0.00 &     0.20 f
+  data arrival time                                                  0.20
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (propagated)                        0.03       0.03
+  clock reconvergence pessimism                           0.00       0.03
+  clock uncertainty                                       0.08       0.11
+  TX_ins_current_state_reg_0_/CK (DFFR_X1)                           0.11 r
+  library hold time                                       0.01       0.12
+  data required time                                                 0.12
+  ------------------------------------------------------------------------------
+  data required time                                                 0.12
+  data arrival time                                                 -0.20
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.08
+
+
+  Startpoint: RX_ins_current_state_reg_0_
+               (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: RX_ins_current_state_reg_0_
+               (rising edge-triggered flip-flop clocked by clk)
+  Last common pin: clk
+  Path Group: clk
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (propagated)                        0.03       0.03
+  RX_ins_current_state_reg_0_/CK (DFFR_X1)                0.00       0.03 r
+  RX_ins_current_state_reg_0_/Q (DFFR_X1)                 0.09 &     0.12 r
+  CTS_copt_h_inst_99/Z (CLKBUF_X1)                        0.03 &     0.15 r
+  CTS_copt_h_inst_98/Z (CLKBUF_X1)                        0.03 &     0.18 r
+  U138/ZN (OR2_X1)                                        0.02 &     0.20 r
+  U134/ZN (NOR2_X1)                                       0.01 &     0.21 f
+  RX_ins_current_state_reg_0_/D (DFFR_X1)                 0.00 &     0.21 f
+  data arrival time                                                  0.21
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (propagated)                        0.03       0.03
+  clock reconvergence pessimism                           0.00       0.03
+  clock uncertainty                                       0.08       0.11
+  RX_ins_current_state_reg_0_/CK (DFFR_X1)                           0.11 r
+  library hold time                                       0.01       0.12
+  data required time                                                 0.12
+  ------------------------------------------------------------------------------
+  data required time                                                 0.12
+  data arrival time                                                 -0.21
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.09
+
+
+  Startpoint: TX_ins_current_state_reg_0_
+               (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: TX_ins_clk_gate_data_reg/latch
+               (rising clock gating-check end-point clocked by clk)
+  Last common pin: clk
+  Path Group: **clock_gating_default**
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (propagated)                        0.03       0.03
+  TX_ins_current_state_reg_0_/CK (DFFR_X1)                0.00       0.03 r
+  TX_ins_current_state_reg_0_/QN (DFFR_X1)                0.06 &     0.09 r
+  CTS_copt_h_inst_96/Z (CLKBUF_X1)                        0.03 &     0.12 r
+  CTS_copt_h_inst_97/Z (CLKBUF_X1)                        0.03 &     0.15 r
+  CTS_copt_h_inst_95/Z (CLKBUF_X1)                        0.03 &     0.18 r
+  U152/ZN (AND2_X1)                                       0.04 &     0.22 r
+  TX_ins_clk_gate_data_reg/latch/E (CLKGATE_X4)           0.00 &     0.22 r
+  data arrival time                                                  0.22
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (propagated)                        0.00       0.00
+  clock reconvergence pessimism                           0.00       0.00
+  clock uncertainty                                       0.08       0.08
+  TX_ins_clk_gate_data_reg/latch/CK (CLKGATE_X4)                     0.08 r
+  clock gating hold time                                  0.00       0.08
+  data required time                                                 0.08
+  ------------------------------------------------------------------------------
+  data required time                                                 0.08
+  data arrival time                                                 -0.22
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.14
+
+
+  Startpoint: rx_link_in[10]
+               (input port clocked by clk)
+  Endpoint: RX_ins_rx_data_reg_6_
+               (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.03       0.03
+  input external delay                                    0.34       0.37 f
+  rx_link_in[10] (in)                                     0.00 &     0.37 f
+  RX_ins_rx_data_reg_6_/D (DFFR_X1)                       0.00 &     0.37 f
+  data arrival time                                                  0.37
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (propagated)                        0.03       0.03
+  clock reconvergence pessimism                           0.00       0.03
+  clock uncertainty                                       0.08       0.11
+  RX_ins_rx_data_reg_6_/CK (DFFR_X1)                                 0.11 r
+  library hold time                                       0.01       0.12
+  data required time                                                 0.12
+  ------------------------------------------------------------------------------
+  data required time                                                 0.12
+  data arrival time                                                 -0.37
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.25
+
+
+  Startpoint: rx_link_in[13]
+               (input port clocked by clk)
+  Endpoint: RX_ins_rx_data_reg_9_
+               (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.03       0.03
+  input external delay                                    0.34       0.37 f
+  rx_link_in[13] (in)                                     0.00 &     0.37 f
+  RX_ins_rx_data_reg_9_/D (DFFR_X1)                       0.00 &     0.37 f
+  data arrival time                                                  0.37
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (propagated)                        0.03       0.03
+  clock reconvergence pessimism                           0.00       0.03
+  clock uncertainty                                       0.08       0.11
+  RX_ins_rx_data_reg_9_/CK (DFFR_X1)                                 0.11 r
+  library hold time                                       0.01       0.12
+  data required time                                                 0.12
+  ------------------------------------------------------------------------------
+  data required time                                                 0.12
+  data arrival time                                                 -0.37
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.25
+
+
+  Startpoint: rx_link_in[9]
+               (input port clocked by clk)
+  Endpoint: RX_ins_rx_data_reg_5_
+               (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.03       0.03
+  input external delay                                    0.34       0.37 f
+  rx_link_in[9] (in)                                      0.00 &     0.37 f
+  RX_ins_rx_data_reg_5_/D (DFFR_X1)                       0.00 &     0.37 f
+  data arrival time                                                  0.37
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (propagated)                        0.03       0.03
+  clock reconvergence pessimism                           0.00       0.03
+  clock uncertainty                                       0.08       0.11
+  RX_ins_rx_data_reg_5_/CK (DFFR_X1)                                 0.11 r
+  library hold time                                       0.01       0.12
+  data required time                                                 0.12
+  ------------------------------------------------------------------------------
+  data required time                                                 0.12
+  data arrival time                                                 -0.37
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.25
+
+
+  Startpoint: rx_link_in[14]
+               (input port clocked by clk)
+  Endpoint: RX_ins_rx_data_reg_10_
+               (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.03       0.03
+  input external delay                                    0.34       0.37 f
+  rx_link_in[14] (in)                                     0.00 &     0.37 f
+  RX_ins_rx_data_reg_10_/D (DFFR_X1)                      0.00 &     0.37 f
+  data arrival time                                                  0.37
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (propagated)                        0.03       0.03
+  clock reconvergence pessimism                           0.00       0.03
+  clock uncertainty                                       0.08       0.11
+  RX_ins_rx_data_reg_10_/CK (DFFR_X1)                                0.11 r
+  library hold time                                       0.01       0.12
+  data required time                                                 0.12
+  ------------------------------------------------------------------------------
+  data required time                                                 0.12
+  data arrival time                                                 -0.37
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        0.25
+
+Warning: report_timing has satisfied the max_paths criteria. There are 75 further endpoints which have paths of interest with slack less than    10.00 that were not considered when generating this report. (UITE-502)
+
+1

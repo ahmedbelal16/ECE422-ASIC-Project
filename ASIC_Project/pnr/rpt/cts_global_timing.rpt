@@ -1,0 +1,16 @@
+Information: Timer using 'CRPR'. (TIM-050)
+****************************************
+Report : global timing
+        -format { narrow }
+Design : Top_module
+Version: O-2018.06-SP1
+Date   : Fri Jan  1 04:45:33 2027
+****************************************
+
+No setup violations found.
+
+
+No hold violations found.
+
+
+1

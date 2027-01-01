@@ -1,0 +1,27 @@
+****************************************
+Report : qor
+        -summary
+Design : Top_module
+Version: O-2018.06-SP1
+Date   : Fri Jan  1 04:46:15 2027
+****************************************
+Information: Timer using 'SI, CRPR'. (TIM-050)
+
+Timing
+---------------------------------------------------------------------------
+Context                                 WNS            TNS            NVE
+---------------------------------------------------------------------------
+func_SS_125C       (Setup)             0.07           0.00              0
+Design             (Setup)             0.07           0.00              0
+
+func_FF_m40C       (Hold)              0.00           0.00              0
+func_SS_125C       (Hold)              0.02           0.00              0
+Design             (Hold)              0.00           0.00              0
+---------------------------------------------------------------------------
+
+Miscellaneous
+---------------------------------------------------------------------------
+Cell Area (netlist):                            271.59
+Cell Area (netlist and physical only):          284.09
+Nets with DRC Violations:        0
+1

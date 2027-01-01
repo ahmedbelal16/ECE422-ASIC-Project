@@ -1,0 +1,12 @@
+****************************************
+Report : global_timing
+	-format { narrow }
+Design : Top_module
+Version: O-2018.06-SP1
+Date   : Fri Jan  1 04:57:11 2027
+****************************************
+
+No setup violations found.
+
+No hold violations found.
+1

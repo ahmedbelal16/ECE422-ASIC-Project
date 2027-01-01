@@ -1,0 +1,93 @@
+Reading pref.tcl
+
+# 10.7c
+
+# do batch_run_top_tb.do
+# QuestaSim-64 vlog 10.7c Compiler 2018.08 Aug 17 2018
+# Start time: 06:46:53 on Jan 01,2027
+# vlog parity_gen.v TX.v RX.v Top_module.v Top_module_tb.v 
+# -- Compiling module parity_gen
+# -- Compiling module TX
+# -- Compiling module RX
+# -- Compiling module Top_module
+# -- Compiling module Top_module_tb
+# 
+# Top level modules:
+# 	Top_module_tb
+# End time: 06:46:53 on Jan 01,2027, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim -voptargs="+acc" work.Top_module_tb 
+# Start time: 06:46:53 on Jan 01,2027
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Note: (vopt-143) Recognized 1 FSM in module "RX(fast)".
+# ** Note: (vopt-143) Recognized 1 FSM in module "TX(fast)".
+# //  Questa Sim-64
+# //  Version 10.7c linux_x86_64 Aug 17 2018
+# //
+# //  Copyright 1991-2018 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  QuestaSim and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading work.Top_module_tb(fast)
+# Loading work.Top_module(fast)
+# Loading work.TX(fast)
+# Loading work.parity_gen(fast)
+# Loading work.RX(fast)
+# ---------- TX1 : clean packet, data = 123 ----------
+# TX OK    : tx_link_out = 7ebe , tx_busy = 1
+# TX OK    : tx_link_out = 1234 , tx_busy = 1
+# TX OK    : tx_link_out = 0000 , tx_busy = 0
+# ---------- TX2 : payload = header, data = 7EB ----------
+# TX OK    : tx_link_out = 7ebe , tx_busy = 1
+# TX OK    : tx_link_out = 7ebe , tx_busy = 1
+# TX OK    : tx_link_out = 0000 , tx_busy = 0
+# ---------- TX3 : data = 000 ----------
+# TX OK    : tx_link_out = 7ebe , tx_busy = 1
+# TX OK    : tx_link_out = 0000 , tx_busy = 1
+# TX OK    : tx_link_out = 0000 , tx_busy = 0
+# ---------- TX4 : back-to-back, 456 then 2AA ----------
+# TX OK    : tx_link_out = 7ebe , tx_busy = 1
+# TX OK    : tx_link_out = 456c , tx_busy = 1
+# TX OK    : tx_link_out = 7ebe , tx_busy = 1
+# TX OK    : tx_link_out = 2aa2 , tx_busy = 1
+# TX OK    : tx_link_out = 0000 , tx_busy = 0
+# ---------- RX1 : clean packet (7EBE , 1234) ----------
+# RX OK    : rx_valid = 1 , rx_error = 0 , rx_data = 000
+# RX OK    : rx_valid = 1 , rx_error = 0 , rx_data = 123
+# RX OK    : rx_valid = 0 , rx_error = 0 , rx_data = 123
+# ---------- RX2 : 1-bit error in header (7CBE , 1234) ----------
+# RX OK    : rx_valid = 0 , rx_error = 1 , rx_data = 123
+# RX OK    : rx_valid = 0 , rx_error = 0 , rx_data = 123
+# RX OK    : rx_valid = 0 , rx_error = 0 , rx_data = 123
+# ---------- RX3 : 1-bit error in payload (7EBE , 1235) ----------
+# RX OK    : rx_valid = 1 , rx_error = 0 , rx_data = 123
+# RX OK    : rx_valid = 0 , rx_error = 1 , rx_data = 123
+# RX OK    : rx_valid = 0 , rx_error = 0 , rx_data = 123
+# ---------- RX4 : 2-bit error in header (7EBD , 1234) ----------
+# RX OK    : rx_valid = 0 , rx_error = 1 , rx_data = 123
+# RX OK    : rx_valid = 0 , rx_error = 0 , rx_data = 123
+# RX OK    : rx_valid = 0 , rx_error = 0 , rx_data = 123
+# ---------- RX5 : 2-bit error in payload (7EBE , 1035) ----------
+# RX OK    : rx_valid = 1 , rx_error = 0 , rx_data = 123
+# RX OK    : rx_valid = 0 , rx_error = 1 , rx_data = 103
+# RX OK    : rx_valid = 0 , rx_error = 0 , rx_data = 103
+# ---------- RX6 : payload = header (7EBE , 7EBE) ----------
+# RX OK    : rx_valid = 1 , rx_error = 0 , rx_data = 103
+# RX OK    : rx_valid = 1 , rx_error = 0 , rx_data = 7eb
+# RX OK    : rx_valid = 0 , rx_error = 0 , rx_data = 7eb
+# ====================================================
+#  TEST PASSED : 32 / 32 checks OK
+# ====================================================
+# ** Note: $stop    : Top_module_tb.v(276)
+#    Time: 400 ns  Iteration: 1  Instance: /Top_module_tb
+# Break in Module Top_module_tb at Top_module_tb.v line 276
+# Stopped at Top_module_tb.v line 276
+# End time: 06:46:56 on Jan 01,2027, Elapsed time: 0:00:03
+# Errors: 0, Warnings: 0

@@ -1,0 +1,111 @@
+****************************************
+Report : qor
+Design : Top_module
+Version: O-2018.06-SP1
+Date   : Fri Jan  1 04:46:15 2027
+****************************************
+Information: Timer using 'SI, CRPR'. (TIM-050)
+Begin building search trees for block Top_module.dlib:Top_module.design
+Done building search trees for block Top_module.dlib:Top_module.design (time 0s)
+Information: The stitching and editing of coupling caps is turned ON for design 'Top_module.dlib:Top_module.design'. (TIM-125)
+Information: Design Top_module has 173 nets, 0 global routed, 171 detail routed. (NEX-024)
+Information: The RC mode used is DR for design 'Top_module'. (NEX-022)
+---extraction options---
+Corner: SS_125C
+ late_cap_scale                : 1.
+ late_res_scale                : 1.
+ late_ccap_scale               : 1.
+ early_cap_scale               : 1.
+ early_res_scale               : 1.
+ early_ccap_scale              : 1.
+Corner: FF_m40C
+ late_cap_scale                : 1.
+ late_res_scale                : 1.
+ late_ccap_scale               : 1.
+ early_cap_scale               : 1.
+ early_res_scale               : 1.
+ early_ccap_scale              : 1.
+Global options:
+ late_ccap_threshold       : 0.003pf
+ late_ccap_ratio           : 0.03
+ reference_direction       : use_from_tluplus
+ real_metalfill_extraction : none
+ virtual_shield_extraction : true
+---app options---
+ host.max_cores                   : 4
+ extract.connect_open           : true
+ extract.incremental_extraction : true
+ extract.enable_coupling_cap    : true
+Extracting design: Top_module 
+Information: coupling capacitance is created explicitly. (NEX-029)
+Information: 171 nets are successfully extracted. (NEX-028)
+Information: Advanced receiver model has not been enabled for detailed routed design. (TIM-204)
+Information: Update timing completed net estimation for all the timing graph nets (TIM-111)
+Information: Net estimation statistics: timing graph nets = 171, routed nets = 171, across physical hierarchy nets = 0, parasitics cached nets = 171, delay annotated nets = 0, parasitics annotated nets = 0, multi-voltage nets = 0. (TIM-112)
+Information: Freeing timing information from routing. (ZRT-574)
+
+
+Scenario           'func_FF_m40C'
+Timing Path Group  'clk'
+----------------------------------------
+Worst Hold Violation:              0.00
+Total Hold Violation:              0.00
+No. of Hold Violations:               0
+----------------------------------------
+
+Scenario           'func_SS_125C'
+Timing Path Group  'clk'
+----------------------------------------
+Levels of Logic:                      4
+Critical Path Length:              0.94
+Critical Path Slack:               0.07
+Critical Path Clk Period:          1.70
+Total Negative Slack:              0.00
+No. of Violating Paths:               0
+Worst Hold Violation:              0.00
+Total Hold Violation:              0.00
+No. of Hold Violations:               0
+----------------------------------------
+
+
+Cell Count
+----------------------------------------
+Hierarchical Cell Count:              2
+Hierarchical Port Count:             10
+Leaf Cell Count:                    136
+Buf/Inv Cell Count:                  28
+Buf Cell Count:                      18
+Inv Cell Count:                      10
+CT Buf/Inv Cell Count:                0
+Combinational Cell Count:           107
+Sequential Cell Count:               29
+Macro Count:                          0
+----------------------------------------
+
+
+Area
+----------------------------------------
+Combinational Area:              117.84
+Noncombinational Area:           153.75
+Buf/Inv Area:                     19.95
+Total Buffer Area:                14.63
+Total Inverter Area:               5.32
+Macro/Black Box Area:              0.00
+Net Area:                             0
+Net XLength:                       0.00
+Net YLength:                       0.00
+----------------------------------------
+Cell Area (netlist):                            271.59
+Cell Area (netlist and physical only):          284.09
+Net Length:                        0.00
+
+
+Design Rules
+----------------------------------------
+Total Number of Nets:               174
+Nets with Violations:                 0
+Max Trans Violations:                 0
+Max Cap Violations:                   0
+----------------------------------------
+
+1

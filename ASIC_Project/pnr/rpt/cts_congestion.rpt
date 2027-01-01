@@ -1,0 +1,15 @@
+****************************************
+Report : congestion
+Design : Top_module
+Version: O-2018.06-SP1
+Date   : Fri Jan  1 04:45:33 2027
+****************************************
+
+Layer     |    overflow     |              # GRCs has
+Name      |  total  |  max  | overflow (%)      | max overflow
+---------------------------------------------------------------
+Both Dirs |       1 |     1 |       1  ( 0.20%) |       1
+H routing |       0 |     0 |       0  ( 0.00%) |       0
+V routing |       1 |     1 |       1  ( 0.39%) |       1
+
+1

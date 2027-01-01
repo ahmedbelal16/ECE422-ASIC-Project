@@ -1,0 +1,220 @@
+Error: Library Compiler executable path is not set. (PT-063)
+
+                                 PrimeTime (R)
+
+               Version O-2018.06-SP1 for linux64 - Jul 19, 2018 
+
+                    Copyright (c) 1988 - 2018 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+            or distribution of this software is strictly prohibited.
+# PrimeTime Multi-Corner STA Script for Top_module (Post-Layout Netlist)
+set design           "Top_module"
+Top_module
+set netlist_file     "./output/${design}.v"
+./output/Top_module.v
+set cons_file        "../syn/cons/cons.tcl"
+../syn/cons/cons.tcl
+set LIB_PATH         "/home/ICer/ASIC/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM"
+/home/ICer/ASIC/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM
+# Same values used in ICC2 (scripts/int_design.tcl)
+set hold_uncertainty "0.08"
+0.08
+set clk_driver       "BUF_X16"
+BUF_X16
+# Extracted wires : slow corner and fast corner
+set spef_slow        "./output/${design}_SS_125C.rc_slow_125.spef"
+./output/Top_module_SS_125C.rc_slow_125.spef
+set spef_fast        "./output/${design}_FF_m40C.rc_fast_-40.spef"
+./output/Top_module_FF_m40C.rc_fast_-40.spef
+sh rm -rf pt_reports
+sh mkdir pt_reports
+# Flat list: every 4 elements are {Corner_Tag  DB_Filename  Operating_Condition  SPEF_File}
+set corners "
+    SS_125C  NangateOpenCellLibrary_ss0p95v125c.db  slow       $spef_slow
+    SS_m40C  NangateOpenCellLibrary_ss0p95vn40c.db  worst_low  $spef_slow
+    TT_25C   NangateOpenCellLibrary_tt1p1v25c.db    typical    $spef_slow
+    FF_0C    NangateOpenCellLibrary_ff1p25v0c.db    fast       $spef_fast
+    FF_m40C  NangateOpenCellLibrary_ff1p25vn40c.db  low_temp   $spef_fast
+"
+
+    SS_125C  NangateOpenCellLibrary_ss0p95v125c.db  slow       ./output/Top_module_SS_125C.rc_slow_125.spef
+    SS_m40C  NangateOpenCellLibrary_ss0p95vn40c.db  worst_low  ./output/Top_module_SS_125C.rc_slow_125.spef
+    TT_25C   NangateOpenCellLibrary_tt1p1v25c.db    typical    ./output/Top_module_SS_125C.rc_slow_125.spef
+    FF_0C    NangateOpenCellLibrary_ff1p25v0c.db    fast       ./output/Top_module_FF_m40C.rc_fast_-40.spef
+    FF_m40C  NangateOpenCellLibrary_ff1p25vn40c.db  low_temp   ./output/Top_module_FF_m40C.rc_fast_-40.spef
+
+foreach {tag db_file op_cond spef_file} $corners {
+
+    # 1. Load single-corner Liberty DB
+    set search_path    [list . $LIB_PATH]
+    set target_library [list $db_file]
+    set link_library   [list * $db_file]
+
+    # 2. Read post-layout gate-level netlist and link
+    read_verilog $netlist_file
+    current_design $design
+    link_design
+
+    # 3. Set corner operating conditions
+    set_operating_conditions $op_cond
+
+    # 4. Read the extracted wire R and C of this corner
+    read_parasitics -format spef $spef_file
+    report_annotated_parasitics -check
+    sh cp parasitics_command.log ./pt_reports/${design}_${tag}_parasitics.rpt
+
+    # 5. Apply timing constraints, with the real clock tree delay
+    source $cons_file
+    set_clock_uncertainty -hold $hold_uncertainty [get_clocks clk]
+    set_driving_cell -lib_cell $clk_driver -pin Z [get_ports clk]
+    set_propagated_clock [get_clocks clk]
+
+    # 6. The input and output delays get the same clock delay as our registers (as in ICC2)
+    set clk_delay [get_attribute [get_timing_paths -from [all_registers -clock_pins]] startpoint_clock_latency]
+    set_clock_latency $clk_delay [get_clocks clk]
+    set_propagated_clock [get_ports clk]
+    echo "Clock tree delay at $tag = $clk_delay ns"
+
+    # 7. Update timing and check constraint coverage
+    update_timing
+    check_timing -verbose > ./pt_reports/${design}_${tag}_check_timing.rpt
+
+    # 8. Generate Setup (max) and Hold (min) timing reports
+    report_timing -delay_type max -max_paths 10 -slack_lesser_than 10 > ./pt_reports/${design}_${tag}_setup.rpt
+    report_timing -delay_type min -max_paths 10 -slack_lesser_than 10 > ./pt_reports/${design}_${tag}_hold.rpt
+
+    # 9. Summary: worst slack, number of violating paths, and all the violations
+    report_global_timing > ./pt_reports/${design}_${tag}_summary.rpt
+    report_constraint -all_violators > ./pt_reports/${design}_${tag}_violations.rpt
+
+    # 10. Clear this corner from memory before the next one
+    remove_design -all
+
+}
+Information: current_design won't return any data before link (DES-071)
+Loading verilog file '/mnt/hgfs/Files/ASIC_Project/pnr/output/Top_module.v'
+Loading db file '/home/ICer/ASIC/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95v125c.db'
+Linking design Top_module...
+Information: Removing 2 unneeded designs..... (LNK-034)
+Information: 114 (85.07%) library cells are unused in library NangateOpenCellLibrary_ss0p95v125c..... (LNK-045)
+Information: total 114 library cells are unused (LNK-046)
+Design 'Top_module' was successfully linked.
+Information: There are 197 leaf cells, ports, hiers and 198 nets in the design (LNK-047)
+Information: Log for 'read_parasitics command' will be generated in 'parasitics_command.log'. (PARA-107)
+Information: Log for 'report_annotated_parasitics command' will be generated in 'parasitics_command.log'. (PARA-107)
+1
+Information: Loading library 'NangateOpenCellLibrary_ss0p95v125c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Warning: Some timing arcs have been disabled for breaking timing loops or because of constant propagation. Use the 'report_disable_timing' command to get the list of these disabled timing arcs. (PTE-003)
+Warning: Converting a propagated clock 'clk' to an ideal clock. (UITE-305)
+Information: Invalidating logical update. (PTE-139)
+Clock tree delay at SS_125C = 0.094944 ns
+Removing design 'Top_module'...
+Information: current_design won't return any data before link (DES-071)
+Loading verilog file '/mnt/hgfs/Files/ASIC_Project/pnr/output/Top_module.v'
+Loading db file '/home/ICer/ASIC/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db'
+Linking design Top_module...
+Information: Removing 2 unneeded designs..... (LNK-034)
+Information: 134 (100.00%) library cells are unused in library NangateOpenCellLibrary_ss0p95v125c..... (LNK-045)
+Information: 114 (85.07%) library cells are unused in library NangateOpenCellLibrary_ss0p95vn40c..... (LNK-045)
+Information: total 248 library cells are unused (LNK-046)
+Design 'Top_module' was successfully linked.
+Information: There are 197 leaf cells, ports, hiers and 198 nets in the design (LNK-047)
+Information: Log for 'read_parasitics command' will be generated in 'parasitics_command.log'. (PARA-107)
+Information: Log for 'report_annotated_parasitics command' will be generated in 'parasitics_command.log'. (PARA-107)
+1
+Information: Loading library 'NangateOpenCellLibrary_ss0p95vn40c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Warning: Some timing arcs have been disabled for breaking timing loops or because of constant propagation. Use the 'report_disable_timing' command to get the list of these disabled timing arcs. (PTE-003)
+Warning: Converting a propagated clock 'clk' to an ideal clock. (UITE-305)
+Information: Invalidating logical update. (PTE-139)
+Clock tree delay at SS_m40C = 0.030127 ns
+Removing design 'Top_module'...
+Information: current_design won't return any data before link (DES-071)
+Loading verilog file '/mnt/hgfs/Files/ASIC_Project/pnr/output/Top_module.v'
+Loading db file '/home/ICer/ASIC/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_tt1p1v25c.db'
+Linking design Top_module...
+Information: Removing 2 unneeded designs..... (LNK-034)
+Information: 134 (100.00%) library cells are unused in library NangateOpenCellLibrary_ss0p95v125c..... (LNK-045)
+Information: 134 (100.00%) library cells are unused in library NangateOpenCellLibrary_ss0p95vn40c..... (LNK-045)
+Information: 114 (85.07%) library cells are unused in library NangateOpenCellLibrary_tt1p1v25c..... (LNK-045)
+Information: total 382 library cells are unused (LNK-046)
+Design 'Top_module' was successfully linked.
+Information: There are 197 leaf cells, ports, hiers and 198 nets in the design (LNK-047)
+Information: Log for 'read_parasitics command' will be generated in 'parasitics_command.log'. (PARA-107)
+Information: Log for 'report_annotated_parasitics command' will be generated in 'parasitics_command.log'. (PARA-107)
+1
+Information: Loading library 'NangateOpenCellLibrary_tt1p1v25c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Warning: Some timing arcs have been disabled for breaking timing loops or because of constant propagation. Use the 'report_disable_timing' command to get the list of these disabled timing arcs. (PTE-003)
+Warning: Converting a propagated clock 'clk' to an ideal clock. (UITE-305)
+Information: Invalidating logical update. (PTE-139)
+Clock tree delay at TT_25C = 0.032015 ns
+Removing design 'Top_module'...
+Information: current_design won't return any data before link (DES-071)
+Loading verilog file '/mnt/hgfs/Files/ASIC_Project/pnr/output/Top_module.v'
+Loading db file '/home/ICer/ASIC/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ff1p25v0c.db'
+Linking design Top_module...
+Information: Removing 2 unneeded designs..... (LNK-034)
+Information: 134 (100.00%) library cells are unused in library NangateOpenCellLibrary_ss0p95v125c..... (LNK-045)
+Information: 134 (100.00%) library cells are unused in library NangateOpenCellLibrary_ss0p95vn40c..... (LNK-045)
+Information: 134 (100.00%) library cells are unused in library NangateOpenCellLibrary_tt1p1v25c..... (LNK-045)
+Information: 114 (85.07%) library cells are unused in library NangateOpenCellLibrary_ff1p25v0c..... (LNK-045)
+Information: total 516 library cells are unused (LNK-046)
+Design 'Top_module' was successfully linked.
+Information: There are 197 leaf cells, ports, hiers and 198 nets in the design (LNK-047)
+Information: Log for 'read_parasitics command' will be generated in 'parasitics_command.log'. (PARA-107)
+Information: Log for 'report_annotated_parasitics command' will be generated in 'parasitics_command.log'. (PARA-107)
+1
+Information: Loading library 'NangateOpenCellLibrary_ff1p25v0c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Warning: Some timing arcs have been disabled for breaking timing loops or because of constant propagation. Use the 'report_disable_timing' command to get the list of these disabled timing arcs. (PTE-003)
+Warning: Converting a propagated clock 'clk' to an ideal clock. (UITE-305)
+Information: Invalidating logical update. (PTE-139)
+Clock tree delay at FF_0C = 0.020458 ns
+Removing design 'Top_module'...
+Information: current_design won't return any data before link (DES-071)
+Loading verilog file '/mnt/hgfs/Files/ASIC_Project/pnr/output/Top_module.v'
+Loading db file '/home/ICer/ASIC/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ff1p25vn40c.db'
+Linking design Top_module...
+Information: Removing 2 unneeded designs..... (LNK-034)
+Information: 134 (100.00%) library cells are unused in library NangateOpenCellLibrary_ss0p95v125c..... (LNK-045)
+Information: 134 (100.00%) library cells are unused in library NangateOpenCellLibrary_ss0p95vn40c..... (LNK-045)
+Information: 134 (100.00%) library cells are unused in library NangateOpenCellLibrary_tt1p1v25c..... (LNK-045)
+Information: 134 (100.00%) library cells are unused in library NangateOpenCellLibrary_ff1p25v0c..... (LNK-045)
+Information: 114 (85.07%) library cells are unused in library NangateOpenCellLibrary_ff1p25vn40c..... (LNK-045)
+Information: total 650 library cells are unused (LNK-046)
+Design 'Top_module' was successfully linked.
+Information: There are 197 leaf cells, ports, hiers and 198 nets in the design (LNK-047)
+Information: Log for 'read_parasitics command' will be generated in 'parasitics_command.log'. (PARA-107)
+Information: Log for 'report_annotated_parasitics command' will be generated in 'parasitics_command.log'. (PARA-107)
+1
+Information: Loading library 'NangateOpenCellLibrary_ff1p25vn40c' data due to accessing lib cells not linked in the current design. (LNK-041)
+Warning: Some timing arcs have been disabled for breaking timing loops or because of constant propagation. Use the 'report_disable_timing' command to get the list of these disabled timing arcs. (PTE-003)
+Warning: Converting a propagated clock 'clk' to an ideal clock. (UITE-305)
+Information: Invalidating logical update. (PTE-139)
+Clock tree delay at FF_m40C = 0.017260 ns
+Removing design 'Top_module'...
+exit
+Information: Defining new variable 'clk_delay'. (CMD-041)
+Information: Defining new variable 'tag'. (CMD-041)
+Information: Defining new variable 'netlist_file'. (CMD-041)
+Information: Defining new variable 'period'. (CMD-041)
+Information: Defining new variable 'clk_driver'. (CMD-041)
+Information: Defining new variable 'corners'. (CMD-041)
+Information: Defining new variable 'spef_fast'. (CMD-041)
+Information: Defining new variable 'spef_slow'. (CMD-041)
+Information: Defining new variable 'db_file'. (CMD-041)
+Information: Defining new variable 'LIB_PATH'. (CMD-041)
+Information: Defining new variable 'cons_file'. (CMD-041)
+Information: Defining new variable 'hold_uncertainty'. (CMD-041)
+Information: Defining new variable 'spef_file'. (CMD-041)
+Information: Defining new variable 'design'. (CMD-041)
+Information: Defining new variable 'op_cond'. (CMD-041)
+
+Timing updates: 10 (5 implicit, 5 explicit) (5 incremental, 5 full, 0 logical)
+Noise updates: 0 (0 implicit, 0 explicit) (0 incremental, 0 full)
+Maximum memory usage for this session: 1002.88 MB
+CPU usage for this session: 17 seconds 
+Elapsed time for this session: 23 seconds
+Diagnostics summary: 1 error, 20 warnings, 70 informationals
+
+Thank you for using pt_shell!

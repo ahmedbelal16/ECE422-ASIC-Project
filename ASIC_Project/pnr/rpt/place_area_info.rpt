@@ -1,0 +1,62 @@
+****************************************
+Report : design
+Design : Top_module
+Version: O-2018.06-SP1
+Date   : Fri Jan  1 04:44:32 2027
+****************************************
+
+Total number of std cells in library : 134
+Total number of dont_use lib cells   : 7
+Total number of dont_touch lib cells : 7
+Total number of buffers              : 9
+Total number of inverters            : 6
+Total number of flip-flops           : 16
+Total number of latches              : 5
+Total number of ICGs                 : 8
+
+Cell Instance Type  Count         Area
+--------------------------------------
+TOTAL LEAF CELLS      125      258.552
+Standard cells        125      258.552
+Hard macro cells        0        0.000
+Soft macro cells        0        0.000
+Always on cells         0        0.000
+Physical only           7        3.724
+Fixed cells             7        3.724
+Moveable cells        118      254.828
+Sequential             29      151.620
+Buffer/inverter        10        5.320
+ICG cells               2        6.916
+
+Logic Hierarchies                    : 2
+Design Masters count                 : 19
+Total Flat nets count                : 156
+Total FloatingNets count             : 1
+Total no of Ports                    : 60
+Number of Master Clocks in design    : 1
+Number of Generated Clocks in design : 0
+Number of Path Groups in design      : 7 (1 of them Non Default)
+Number of Scan Chains in design      : 0
+List of Modes                        : func
+List of Corners                      : SS_125C, FF_m40C
+List of Scenarios                    : func_FF_m40C, func_SS_125C
+
+Core Area                            : 284.088
+Chip Area                            : 522.348
+Total Site Row Area                  : 284.088
+Number of Blockages                  : 0
+Total area of Blockages              : 0.000
+Number of Power Domains              : 1
+Number of Voltage Areas              : 1
+Number of Group Bounds               : 0
+Number of Exclusive MoveBounds       : 0
+Number of Hard or Soft MoveBounds    : 0
+Number of Multibit Registers         : 0
+Number of Multibit LS/ISO Cells      : 0
+Number of Top Level RP Groups        : 0
+Number of Tech Layers                : 34 (24 of them have unknown routing dir.)
+
+Total wire length                    : 0.00 micron
+Total number of wires                : 0
+Total number of contacts             : 380
+1

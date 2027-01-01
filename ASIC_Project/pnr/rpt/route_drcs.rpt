@@ -1,0 +1,133 @@
+Warning: Cell contains tie connections which are not connected to real PG. (ZRT-511)
+Turn off antenna since no rule is specified
+Cell Min-Routing-Layer = metal2
+Cell Max-Routing-Layer = metal6
+Skipping 3 internal pins that are not physical. Set route.common.verbose_level to > 0 and run routing command to get skipped pin names.
+Info: number of net_type_blockage: 0 
+Via on layer (via1) needs more than one tracks
+Warning: Layer metal1 pitch 0.140 may be too small: wire/via-down 0.140, wire/via-up 0.165. (ZRT-026)
+
+
+Start checking for open nets ... 
+
+Total number of nets = 173, of which 0 are not extracted
+Total number of open nets = 0, of which 0 are frozen
+
+Check 173 nets, 0 have Errors
+
+[CHECK OPEN NETS] Elapsed real time: 0:00:00 
+[CHECK OPEN NETS] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[CHECK OPEN NETS] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[CHECK OPEN NETS] Total (MB): Used   74  Alloctr   75  Proc 1833 
+Printing options for 'route.common.*'
+common.verbose_level                                    :	 0                   
+
+Printing options for 'route.detail.*'
+detail.force_end_on_preferred_grid                      :	 true                
+detail.timing_driven                                    :	 true                
+
+Printing options for 'route.auto_via_ladder.*'
+
+
+Begin full DRC check ...
+
+Information: Using 4 threads for routing. (ZRT-444)
+Checked	1/1 Partitions, Violations =	0
+[DRC CHECK] Elapsed real time: 0:00:00 
+[DRC CHECK] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[DRC CHECK] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[DRC CHECK] Total (MB): Used   89  Alloctr   89  Proc 1833 
+Warning: No antenna rules defined, Skip antenna analysis. (ZRT-309)
+
+DRC-SUMMARY:
+	@@@@@@@ TOTAL VIOLATIONS =	0
+
+
+Total Wire Length =                    1317 micron
+Total Number of Contacts =             953
+Total Number of Wires =                1123
+Total Number of PtConns =              553
+Total Number of Routed Wires =       1123
+Total Routed Wire Length =           1296 micron
+Total Number of Routed Contacts =       953
+	Layer     metal1 :          5 micron
+	Layer     metal2 :        492 micron
+	Layer     metal3 :        433 micron
+	Layer     metal4 :        285 micron
+	Layer     metal5 :         73 micron
+	Layer     metal6 :         29 micron
+	Layer     metal7 :          0 micron
+	Layer     metal8 :          0 micron
+	Layer     metal9 :          0 micron
+	Layer    metal10 :          0 micron
+	Via        VIA56 :          6
+	Via        VIA45 :         41
+	Via        VIA34 :        141
+	Via        VIA23 :        336
+	Via   VIA23(rot) :          9
+	Via        VIA12 :        136
+	Via   VIA12(rot) :        284
+
+ 
+Redundant via conversion report:
+--------------------------------
+
+  Total optimized via conversion rate =  0.00% (0 / 953 vias)
+ 
+    Layer via1       =  0.00% (0      / 420     vias)
+        Un-optimized =  0.00% (0       vias)
+        Un-mapped    = 100.00% (420     vias)
+    Layer via2       =  0.00% (0      / 345     vias)
+        Un-optimized =  0.00% (0       vias)
+        Un-mapped    = 100.00% (345     vias)
+    Layer via3       =  0.00% (0      / 141     vias)
+        Un-optimized =  0.00% (0       vias)
+        Un-mapped    = 100.00% (141     vias)
+    Layer via4       =  0.00% (0      / 41      vias)
+        Un-optimized =  0.00% (0       vias)
+        Un-mapped    = 100.00% (41      vias)
+    Layer via5       =  0.00% (0      / 6       vias)
+        Un-optimized =  0.00% (0       vias)
+        Un-mapped    = 100.00% (6       vias)
+ 
+  Total double via conversion rate    =  0.00% (0 / 953 vias)
+ 
+    Layer via1       =  0.00% (0      / 420     vias)
+    Layer via2       =  0.00% (0      / 345     vias)
+    Layer via3       =  0.00% (0      / 141     vias)
+    Layer via4       =  0.00% (0      / 41      vias)
+    Layer via5       =  0.00% (0      / 6       vias)
+ 
+  The optimized via conversion rate based on total routed via count =  0.00% (0 / 953 vias)
+ 
+    Layer via1       =  0.00% (0      / 420     vias)
+        Un-optimized =  0.00% (0       vias)
+        Un-mapped    = 100.00% (420     vias)
+    Layer via2       =  0.00% (0      / 345     vias)
+        Un-optimized =  0.00% (0       vias)
+        Un-mapped    = 100.00% (345     vias)
+    Layer via3       =  0.00% (0      / 141     vias)
+        Un-optimized =  0.00% (0       vias)
+        Un-mapped    = 100.00% (141     vias)
+    Layer via4       =  0.00% (0      / 41      vias)
+        Un-optimized =  0.00% (0       vias)
+        Un-mapped    = 100.00% (41      vias)
+    Layer via5       =  0.00% (0      / 6       vias)
+        Un-optimized =  0.00% (0       vias)
+        Un-mapped    = 100.00% (6       vias)
+ 
+
+
+Verify Summary:
+
+Total number of nets = 173, of which 0 are not extracted
+Total number of open nets = 0, of which 0 are frozen
+Total number of excluded ports = 0 ports of 0 unplaced cells connected to 0 nets
+                                 0 ports without pins of 0 cells connected to 0 nets
+                                 0 ports of 0 cover cells connected to 0 non-pg nets
+Total number of DRCs = 0
+Total number of antenna violations = no antenna rules defined
+Total number of tie to rail violations = not checked
+Total number of tie to rail directly violations = not checked
+
+

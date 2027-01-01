@@ -1,6 +1,4 @@
-%% part1_main.m  -  Part I: MATLAB golden model of the Hamming(15,11) transceiver
-%  Run this script and take screenshots of the Command Window and the figure
-%  for your report.
+%% Part I: MATLAB golden model of the Hamming(15,11) transceiver
 clear; clc; close all;
 
 [G, H, Pm] = ham_params();
@@ -10,10 +8,10 @@ disp(G);
 disp('Parity-check matrix H = [Pm'' | I4]   (syndrome = word * H'' mod 2):');
 disp(H);
 
-%% 1) Bit-ordering check (hint in the brief)
+%% 1) Bit order check: MATLAB's default code and the project code
 d0  = hex2dec('123');
 msg = double(dec2bin(d0, 11)) - '0';
-cw_default = encode(msg, 15, 11, 'hamming/binary');   % MATLAB's own Hamming code
+cw_default = encode(msg, 15, 11, 'hamming/binary');   % MATLAB's default code
 cw_ours    = ham_encode(d0);                          % project code
 fprintf('1) Bit-ordering check, data = 11''h123\n');
 fprintf('   MATLAB default encode(..,''hamming''): %s  (0x%04X)\n', ...
@@ -24,7 +22,7 @@ fprintf('   -> The default code gives a different word (its own parity\n');
 fprintf('      equations / bit positions), so the project code is built from\n');
 fprintf('      the brief''s equations as matrix G and used with encode().\n\n');
 
-%% 2) Cross-check: built-in encode vs hand-written XOR, all 2048 data values
+%% 2) Check ham_encode against the hand-written XOR for all 2048 data values
 all_d  = (0:2047).';
 cw_bi  = ham_encode(all_d);
 cw_xor = ham_encode_xor(all_d);
@@ -34,10 +32,9 @@ fprintf('2) Cross-check built-in vs hand-written XOR : %d / 2048 match\n', ...
 fprintf('   Clean codewords flagged as error          : %d (expect 0)\n\n', ...
         sum(e_clean));
 
-%% 3) The doctor's test cases (packet level)
-%  Each case = data sent by TX + the two words RX receives (header, payload).
+%% 3) Required test cases: one example of each, then the full test set
 lab = {'rx_valid', 'rx_error', '(ignored)'};
-H   = hex2dec('7EBE');                 % correct header word
+H   = hex2dec('7EBE');   % correct header
 ex  = { 'Clean packet',            hex2dec('123'), H,              hex2dec('1234');
         '1-bit error in header',   hex2dec('123'), hex2dec('7CBE'), hex2dec('1234');
         '1-bit error in payload',  hex2dec('123'), H,              hex2dec('1235');
@@ -71,8 +68,8 @@ end
 fprintf('   Expected: errors are found only in the corrupted word, every time;\n');
 fprintf('   the clean 7EB payloads give rx_valid (no false trigger).\n\n');
 
-%% 4) Error statistics: random words with 0, 1, 2, 3 bit errors
-rng(0);                                   % fixed seed -> same numbers every run
+%% 4) Error statistics: random words with 0, 1, 2 and 3 bit errors
+rng(0);   % same random numbers in every run
 N = 10000;
 rate = zeros(1, 4);
 fprintf('4) Random error statistics (%d words per row)\n', N);
@@ -81,8 +78,8 @@ for ne = 0:3
     cw = ham_encode(randi([0 2047], N, 1));
     for n = 1:N
         if ne > 0
-            pos   = randperm(15, ne) - 1;             % ne different bit positions
-            cw(n) = bitxor(cw(n), sum(2.^pos));      % invert those bits (errors)
+            pos   = randperm(15, ne) - 1;         % choose ne different bits
+            cw(n) = bitxor(cw(n), sum(2.^pos));   % invert them
         end
     end
     [~, e] = ham_check(cw);
@@ -99,7 +96,7 @@ title('Hamming(15,11) error detection');
 ylim([0 110]); grid on;
 text(0:3, rate + 4, compose('%.1f%%', rate), 'HorizontalAlignment', 'center');
 
-%% 5) Syndrome of every single-bit error (each bit of 15'h1234 inverted in turn)
+%% 5) Syndrome of each single-bit error in the codeword 15'h1234
 base = hex2dec('1234');
 fprintf('5) Single-bit error syndromes (sent codeword 15''h1234)\n');
 fprintf('   %-5s %-5s %-9s %-7s\n', 'Bit', 'Name', 'Received', 'S3..S0');

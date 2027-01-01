@@ -1,0 +1,1243 @@
+****************************************
+Report : timing
+        -path_type full_clock_expanded
+        -delay_type min
+        -max_paths 20
+        -report_by design
+        -nosplit
+        -input_pins
+        -nets
+        -transition_time
+        -capacitance
+Design : Top_module
+Version: O-2018.06-SP1
+Date   : Fri Jan  1 04:45:31 2027
+****************************************
+Information: Timer using 'CRPR'. (TIM-050)
+
+  Startpoint: RX_ins_current_state_reg_0_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: RX_ins_rx_valid_reg (rising edge-triggered flip-flop clocked by clk)
+  Mode: func
+  Corner: FF_m40C
+  Scenario: func_FF_m40C
+  Path Group: clk
+  Path Type: min
+
+  Point                                          Fanout    Cap      Trans      Incr      Path  
+  ----------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                        0.00      0.00
+  source latency                                                               0.00      0.00
+  clk (in)                                                           0.00      0.00      0.00 r
+  clk (net)                                         3     11.52
+  CTS_cts_buf_5963/A (CLKBUF_X2)                                     0.00      0.00      0.00 r
+  CTS_cts_buf_5963/Z (CLKBUF_X2)                                     0.00      0.02      0.02 r
+  ctsbuf_net_13 (net)                               5      5.96
+  RX_ins_current_state_reg_0_/CK (DFFR_X1)                           0.00      0.00      0.02 r
+
+  RX_ins_current_state_reg_0_/CK (DFFR_X1)                           0.00      0.00      0.02 r
+  RX_ins_current_state_reg_0_/QN (DFFR_X1)                           0.00      0.03      0.05 r
+  n150 (net)                                        1      1.00
+  CTS_copt_h_inst_100/A (CLKBUF_X1)                                  0.00      0.00      0.05 r
+  CTS_copt_h_inst_100/Z (CLKBUF_X1)                                  0.00      0.02      0.07 r
+  copt_net_11 (net)                                 1      1.80
+  U120/A2 (NAND2_X1)                                                 0.00      0.00      0.07 r
+  U120/ZN (NAND2_X1)                                                 0.00      0.01      0.08 f
+  n119 (net)                                        1      1.35
+  U119/A2 (AND2_X1)                                                  0.00      0.00      0.08 f
+  U119/ZN (AND2_X1)                                                  0.00      0.01      0.09 f
+  n124 (net)                                        1      1.44
+  U137/A2 (AND3_X1)                                                  0.00      0.00      0.09 f
+  U137/ZN (AND3_X1)                                                  0.00      0.01      0.10 f
+  n102 (net)                                        1      1.28
+  RX_ins_rx_valid_reg/D (DFFR_X1)                                    0.00      0.00      0.10 f
+  data arrival time                                                                      0.10
+
+  clock clk (rise edge)                                                        0.00      0.00
+  source latency                                                               0.00      0.00
+  clk (in)                                                           0.00      0.00      0.00 r
+  clk (net)                                         3     11.52
+  CTS_cts_buf_5963/A (CLKBUF_X2)                                     0.00      0.00      0.00 r
+  CTS_cts_buf_5963/Z (CLKBUF_X2)                                     0.00      0.02      0.02 r
+  ctsbuf_net_13 (net)                               5      5.96
+  RX_ins_rx_valid_reg/CK (DFFR_X1)                                   0.00      0.00      0.02 r
+
+  clock reconvergence pessimism                                               -0.00      0.02
+  clock uncertainty                                                            0.08      0.10
+  library hold time                                                            0.00      0.10
+  data required time                                                                     0.10
+  ----------------------------------------------------------------------------------------------------
+  data required time                                                                     0.10
+  data arrival time                                                                     -0.10
+  ----------------------------------------------------------------------------------------------------
+  slack (MET)                                                                            0.00
+
+
+
+  Startpoint: RX_ins_current_state_reg_0_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: RX_ins_clk_gate_rx_data_reg/latch (rising clock gating-check end-point clocked by clk)
+  Mode: func
+  Corner: FF_m40C
+  Scenario: func_FF_m40C
+  Path Group: clk
+  Path Type: min
+
+  Point                                             Fanout    Cap      Trans      Incr      Path  
+  -------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                           0.00      0.00
+  source latency                                                                  0.00      0.00
+  clk (in)                                                              0.00      0.00      0.00 r
+  clk (net)                                            3     11.52
+  CTS_cts_buf_5963/A (CLKBUF_X2)                                        0.00      0.00      0.00 r
+  CTS_cts_buf_5963/Z (CLKBUF_X2)                                        0.00      0.02      0.02 r
+  ctsbuf_net_13 (net)                                  5      5.96
+  RX_ins_current_state_reg_0_/CK (DFFR_X1)                              0.00      0.00      0.02 r
+
+  RX_ins_current_state_reg_0_/CK (DFFR_X1)                              0.00      0.00      0.02 r
+  RX_ins_current_state_reg_0_/Q (DFFR_X1)                               0.00      0.04      0.06 r
+  RX_ins_current_state_0_ (net)                        1      0.88
+  CTS_copt_h_inst_99/A (CLKBUF_X1)                                      0.00      0.00      0.06 r
+  CTS_copt_h_inst_99/Z (CLKBUF_X1)                                      0.00      0.02      0.08 r
+  copt_net_10 (net)                                    2      2.49
+  RX_ins_clk_gate_rx_data_reg/latch/E (CLKGATE_X4)                      0.00      0.00      0.08 r
+  data arrival time                                                                         0.08
+
+  clock clk (rise edge)                                                           0.00      0.00
+  source latency                                                                  0.00      0.00
+  clk (in)                                                              0.00      0.00      0.00 r
+  clk (net)                                            3     11.52
+  RX_ins_clk_gate_rx_data_reg/latch/CK (CLKGATE_X4)                     0.00      0.00      0.00 r
+
+  clock reconvergence pessimism                                                  -0.00      0.00
+  clock uncertainty                                                               0.08      0.08
+  library hold time                                                              -0.00      0.08
+  data required time                                                                        0.08
+  -------------------------------------------------------------------------------------------------------
+  data required time                                                                        0.08
+  data arrival time                                                                        -0.08
+  -------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                               0.00
+
+
+
+  Startpoint: rst_n (input port clocked by clk)
+  Endpoint: RX_ins_current_state_reg_0_ (removal check against rising-edge clock clocked by clk)
+  Mode: func
+  Corner: SS_125C
+  Scenario: func_SS_125C
+  Path Group: clk
+  Path Type: min
+
+  Point                                             Fanout    Cap      Trans      Incr      Path  
+  -------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                           0.00      0.00
+  clock network delay (ideal)                                                     0.09      0.09
+  input external delay                                                            0.34      0.43
+
+  rst_n (in)                                                            0.00      0.00      0.43 r
+  rst_n (net)                                          1      1.90
+  CTS_copt_h_inst_110/A (CLKBUF_X1)                                     0.00      0.00      0.43 r
+  CTS_copt_h_inst_110/Z (CLKBUF_X1)                                     0.02      0.06      0.49 r
+  copt_net_21 (net)                                    1      0.97
+  CTS_copt_h_inst_109/A (CLKBUF_X1)                                     0.02      0.00      0.49 r
+  CTS_copt_h_inst_109/Z (CLKBUF_X1)                                     0.02      0.07      0.56 r
+  copt_net_20 (net)                                    1      0.94
+  CTS_copt_h_inst_108/A (CLKBUF_X1)                                     0.02      0.00      0.56 r
+  CTS_copt_h_inst_108/Z (CLKBUF_X1)                                     0.02      0.08      0.63 r
+  copt_net_19 (net)                                    1      1.59
+  CTS_copt_h_inst_107/A (CLKBUF_X1)                                     0.02      0.00      0.63 r
+  CTS_copt_h_inst_107/Z (CLKBUF_X1)                                     0.02      0.07      0.71 r
+  copt_net_18 (net)                                    1      0.91
+  CTS_copt_h_inst_106/A (CLKBUF_X1)                                     0.02      0.00      0.71 r
+  CTS_copt_h_inst_106/Z (CLKBUF_X1)                                     0.02      0.08      0.78 r
+  copt_net_17 (net)                                    1      1.63
+  CTS_copt_h_inst_112/A (CLKBUF_X1)                                     0.02      0.00      0.78 r
+  CTS_copt_h_inst_112/Z (CLKBUF_X1)                                     0.02      0.08      0.86 r
+  copt_net_23 (net)                                    1      1.62
+  CTS_copt_h_inst_105/A (CLKBUF_X1)                                     0.02      0.00      0.86 r
+  CTS_copt_h_inst_105/Z (CLKBUF_X1)                                     0.06      0.12      0.98 r
+  copt_net_16 (net)                                    4      6.12
+  RX_ins_current_state_reg_0_/RN (DFFR_X1)                              0.06      0.00      0.98 r
+  data arrival time                                                                         0.98
+
+  clock clk (rise edge)                                                           0.00      0.00
+  source latency                                                                  0.00      0.00
+  clk (in)                                                              0.02      0.01      0.01 r
+  clk (net)                                            3     11.45
+  CTS_cts_buf_5963/A (CLKBUF_X2)                                        0.02      0.00      0.01 r
+  CTS_cts_buf_5963/Z (CLKBUF_X2)                                        0.03      0.08      0.09 r
+  ctsbuf_net_13 (net)                                  5      5.83
+  RX_ins_current_state_reg_0_/CK (DFFR_X1)                              0.03      0.00      0.09 r
+
+  clock reconvergence pessimism                                                  -0.00      0.09
+  clock uncertainty                                                               0.08      0.17
+  library hold time                                                               0.81      0.98
+  data required time                                                                        0.98
+  -------------------------------------------------------------------------------------------------------
+  data required time                                                                        0.98
+  data arrival time                                                                        -0.98
+  -------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                               0.00
+
+
+
+  Startpoint: TX_ins_current_state_reg_0_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: TX_ins_current_state_reg_1_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func
+  Corner: FF_m40C
+  Scenario: func_FF_m40C
+  Path Group: clk
+  Path Type: min
+
+  Point                                             Fanout    Cap      Trans      Incr      Path  
+  -------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                           0.00      0.00
+  source latency                                                                  0.00      0.00
+  clk (in)                                                              0.00      0.00      0.00 r
+  clk (net)                                            3     11.52
+  CTS_cts_buf_5963/A (CLKBUF_X2)                                        0.00      0.00      0.00 r
+  CTS_cts_buf_5963/Z (CLKBUF_X2)                                        0.00      0.02      0.02 r
+  ctsbuf_net_13 (net)                                  5      5.96
+  TX_ins_current_state_reg_0_/CK (DFFR_X1)                              0.00      0.00      0.02 r
+
+  TX_ins_current_state_reg_0_/CK (DFFR_X1)                              0.00      0.00      0.02 r
+  TX_ins_current_state_reg_0_/QN (DFFR_X1)                              0.00      0.03      0.05 f
+  n145 (net)                                           1      0.98
+  CTS_copt_h_inst_96/A (CLKBUF_X1)                                      0.00      0.00      0.05 f
+  CTS_copt_h_inst_96/Z (CLKBUF_X1)                                      0.00      0.01      0.06 f
+  copt_net_7 (net)                                     1      0.86
+  CTS_copt_h_inst_97/A (CLKBUF_X1)                                      0.00      0.00      0.06 f
+  CTS_copt_h_inst_97/Z (CLKBUF_X1)                                      0.00      0.01      0.07 f
+  copt_net_8 (net)                                     1      0.99
+  CTS_copt_h_inst_95/A (CLKBUF_X1)                                      0.00      0.00      0.07 f
+  CTS_copt_h_inst_95/Z (CLKBUF_X1)                                      0.01      0.02      0.09 f
+  copt_net_6 (net)                                     3      4.77
+  U140/A2 (NOR2_X1)                                                     0.01      0.00      0.09 f
+  U140/ZN (NOR2_X1)                                                     0.01      0.01      0.11 r
+  TX_ins_next_state[1] (net)                           2      3.68
+  TX_ins_current_state_reg_1_/D (DFFR_X1)                               0.01      0.00      0.11 r
+  data arrival time                                                                         0.11
+
+  clock clk (rise edge)                                                           0.00      0.00
+  source latency                                                                  0.00      0.00
+  clk (in)                                                              0.00      0.00      0.00 r
+  clk (net)                                            3     11.52
+  CTS_cts_buf_5963/A (CLKBUF_X2)                                        0.00      0.00      0.00 r
+  CTS_cts_buf_5963/Z (CLKBUF_X2)                                        0.00      0.02      0.02 r
+  ctsbuf_net_13 (net)                                  5      5.96
+  TX_ins_current_state_reg_1_/CK (DFFR_X1)                              0.00      0.00      0.02 r
+
+  clock reconvergence pessimism                                                  -0.00      0.02
+  clock uncertainty                                                               0.08      0.10
+  library hold time                                                               0.00      0.10
+  data required time                                                                        0.10
+  -------------------------------------------------------------------------------------------------------
+  data required time                                                                        0.10
+  data arrival time                                                                        -0.11
+  -------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                               0.01
+
+
+
+  Startpoint: TX_ins_current_state_reg_0_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: TX_ins_current_state_reg_0_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func
+  Corner: FF_m40C
+  Scenario: func_FF_m40C
+  Path Group: clk
+  Path Type: min
+
+  Point                                             Fanout    Cap      Trans      Incr      Path  
+  -------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                           0.00      0.00
+  source latency                                                                  0.00      0.00
+  clk (in)                                                              0.00      0.00      0.00 r
+  clk (net)                                            3     11.52
+  CTS_cts_buf_5963/A (CLKBUF_X2)                                        0.00      0.00      0.00 r
+  CTS_cts_buf_5963/Z (CLKBUF_X2)                                        0.00      0.02      0.02 r
+  ctsbuf_net_13 (net)                                  5      5.96
+  TX_ins_current_state_reg_0_/CK (DFFR_X1)                              0.00      0.00      0.02 r
+
+  TX_ins_current_state_reg_0_/CK (DFFR_X1)                              0.00      0.00      0.02 r
+  TX_ins_current_state_reg_0_/QN (DFFR_X1)                              0.00      0.03      0.05 f
+  n145 (net)                                           1      0.98
+  CTS_copt_h_inst_96/A (CLKBUF_X1)                                      0.00      0.00      0.05 f
+  CTS_copt_h_inst_96/Z (CLKBUF_X1)                                      0.00      0.01      0.06 f
+  copt_net_7 (net)                                     1      0.86
+  CTS_copt_h_inst_97/A (CLKBUF_X1)                                      0.00      0.00      0.06 f
+  CTS_copt_h_inst_97/Z (CLKBUF_X1)                                      0.00      0.01      0.07 f
+  copt_net_8 (net)                                     1      0.99
+  CTS_copt_h_inst_95/A (CLKBUF_X1)                                      0.00      0.00      0.07 f
+  CTS_copt_h_inst_95/Z (CLKBUF_X1)                                      0.01      0.02      0.09 f
+  copt_net_6 (net)                                     3      4.77
+  U152/A2 (AND2_X1)                                                     0.01      0.00      0.09 f
+  U152/ZN (AND2_X1)                                                     0.00      0.02      0.11 f
+  TX_ins_next_state[0] (net)                           2      2.86
+  TX_ins_current_state_reg_0_/D (DFFR_X1)                               0.00      0.00      0.11 f
+  data arrival time                                                                         0.11
+
+  clock clk (rise edge)                                                           0.00      0.00
+  source latency                                                                  0.00      0.00
+  clk (in)                                                              0.00      0.00      0.00 r
+  clk (net)                                            3     11.52
+  CTS_cts_buf_5963/A (CLKBUF_X2)                                        0.00      0.00      0.00 r
+  CTS_cts_buf_5963/Z (CLKBUF_X2)                                        0.00      0.02      0.02 r
+  ctsbuf_net_13 (net)                                  5      5.96
+  TX_ins_current_state_reg_0_/CK (DFFR_X1)                              0.00      0.00      0.02 r
+
+  clock reconvergence pessimism                                                  -0.00      0.02
+  clock uncertainty                                                               0.08      0.10
+  library hold time                                                               0.00      0.10
+  data required time                                                                        0.10
+  -------------------------------------------------------------------------------------------------------
+  data required time                                                                        0.10
+  data arrival time                                                                        -0.11
+  -------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                               0.01
+
+
+
+  Startpoint: RX_ins_current_state_reg_0_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: RX_ins_current_state_reg_0_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func
+  Corner: FF_m40C
+  Scenario: func_FF_m40C
+  Path Group: clk
+  Path Type: min
+
+  Point                                             Fanout    Cap      Trans      Incr      Path  
+  -------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                           0.00      0.00
+  source latency                                                                  0.00      0.00
+  clk (in)                                                              0.00      0.00      0.00 r
+  clk (net)                                            3     11.52
+  CTS_cts_buf_5963/A (CLKBUF_X2)                                        0.00      0.00      0.00 r
+  CTS_cts_buf_5963/Z (CLKBUF_X2)                                        0.00      0.02      0.02 r
+  ctsbuf_net_13 (net)                                  5      5.96
+  RX_ins_current_state_reg_0_/CK (DFFR_X1)                              0.00      0.00      0.02 r
+
+  RX_ins_current_state_reg_0_/CK (DFFR_X1)                              0.00      0.00      0.02 r
+  RX_ins_current_state_reg_0_/Q (DFFR_X1)                               0.00      0.04      0.06 r
+  RX_ins_current_state_0_ (net)                        1      0.88
+  CTS_copt_h_inst_99/A (CLKBUF_X1)                                      0.00      0.00      0.06 r
+  CTS_copt_h_inst_99/Z (CLKBUF_X1)                                      0.00      0.02      0.08 r
+  copt_net_10 (net)                                    2      2.49
+  CTS_copt_h_inst_98/A (CLKBUF_X1)                                      0.00      0.00      0.08 r
+  CTS_copt_h_inst_98/Z (CLKBUF_X1)                                      0.00      0.02      0.09 r
+  copt_net_9 (net)                                     1      1.09
+  U138/A2 (OR2_X1)                                                      0.00      0.00      0.09 r
+  U138/ZN (OR2_X1)                                                      0.00      0.01      0.11 r
+  n103 (net)                                           1      1.88
+  U134/A2 (NOR2_X1)                                                     0.00      0.00      0.11 r
+  U134/ZN (NOR2_X1)                                                     0.00      0.01      0.11 f
+  RX_ins_next_state_0_ (net)                           1      1.30
+  RX_ins_current_state_reg_0_/D (DFFR_X1)                               0.00      0.00      0.11 f
+  data arrival time                                                                         0.11
+
+  clock clk (rise edge)                                                           0.00      0.00
+  source latency                                                                  0.00      0.00
+  clk (in)                                                              0.00      0.00      0.00 r
+  clk (net)                                            3     11.52
+  CTS_cts_buf_5963/A (CLKBUF_X2)                                        0.00      0.00      0.00 r
+  CTS_cts_buf_5963/Z (CLKBUF_X2)                                        0.00      0.02      0.02 r
+  ctsbuf_net_13 (net)                                  5      5.96
+  RX_ins_current_state_reg_0_/CK (DFFR_X1)                              0.00      0.00      0.02 r
+
+  clock reconvergence pessimism                                                  -0.00      0.02
+  clock uncertainty                                                               0.08      0.10
+  library hold time                                                               0.00      0.10
+  data required time                                                                        0.10
+  -------------------------------------------------------------------------------------------------------
+  data required time                                                                        0.10
+  data arrival time                                                                        -0.11
+  -------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                               0.01
+
+
+
+  Startpoint: TX_ins_current_state_reg_0_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: TX_ins_clk_gate_data_reg/latch (rising clock gating-check end-point clocked by clk)
+  Mode: func
+  Corner: FF_m40C
+  Scenario: func_FF_m40C
+  Path Group: clk
+  Path Type: min
+
+  Point                                             Fanout    Cap      Trans      Incr      Path  
+  -------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                           0.00      0.00
+  source latency                                                                  0.00      0.00
+  clk (in)                                                              0.00      0.00      0.00 r
+  clk (net)                                            3     11.52
+  CTS_cts_buf_5963/A (CLKBUF_X2)                                        0.00      0.00      0.00 r
+  CTS_cts_buf_5963/Z (CLKBUF_X2)                                        0.00      0.02      0.02 r
+  ctsbuf_net_13 (net)                                  5      5.96
+  TX_ins_current_state_reg_0_/CK (DFFR_X1)                              0.00      0.00      0.02 r
+
+  TX_ins_current_state_reg_0_/CK (DFFR_X1)                              0.00      0.00      0.02 r
+  TX_ins_current_state_reg_0_/QN (DFFR_X1)                              0.00      0.03      0.05 f
+  n145 (net)                                           1      0.98
+  CTS_copt_h_inst_96/A (CLKBUF_X1)                                      0.00      0.00      0.05 f
+  CTS_copt_h_inst_96/Z (CLKBUF_X1)                                      0.00      0.01      0.06 f
+  copt_net_7 (net)                                     1      0.86
+  CTS_copt_h_inst_97/A (CLKBUF_X1)                                      0.00      0.00      0.06 f
+  CTS_copt_h_inst_97/Z (CLKBUF_X1)                                      0.00      0.01      0.07 f
+  copt_net_8 (net)                                     1      0.99
+  CTS_copt_h_inst_95/A (CLKBUF_X1)                                      0.00      0.00      0.07 f
+  CTS_copt_h_inst_95/Z (CLKBUF_X1)                                      0.01      0.02      0.09 f
+  copt_net_6 (net)                                     3      4.77
+  U152/A2 (AND2_X1)                                                     0.01      0.00      0.09 f
+  U152/ZN (AND2_X1)                                                     0.00      0.02      0.11 f
+  TX_ins_next_state[0] (net)                           2      2.86
+  TX_ins_clk_gate_data_reg/latch/E (CLKGATE_X4)                         0.00      0.00      0.11 f
+  data arrival time                                                                         0.11
+
+  clock clk (rise edge)                                                           0.00      0.00
+  source latency                                                                  0.00      0.00
+  clk (in)                                                              0.00      0.00      0.00 r
+  clk (net)                                            3     11.52
+  TX_ins_clk_gate_data_reg/latch/CK (CLKGATE_X4)                        0.00      0.00      0.00 r
+
+  clock reconvergence pessimism                                                  -0.00      0.00
+  clock uncertainty                                                               0.08      0.08
+  library hold time                                                              -0.01      0.08
+  data required time                                                                        0.08
+  -------------------------------------------------------------------------------------------------------
+  data required time                                                                        0.08
+  data arrival time                                                                        -0.11
+  -------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                               0.03
+
+
+
+  Startpoint: rst_n (input port clocked by clk)
+  Endpoint: TX_ins_data_reg_4_ (removal check against rising-edge clock clocked by clk)
+  Mode: func
+  Corner: SS_125C
+  Scenario: func_SS_125C
+  Path Group: clk
+  Path Type: min
+
+  Point                                             Fanout    Cap      Trans      Incr      Path  
+  -------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                           0.00      0.00
+  clock network delay (ideal)                                                     0.09      0.09
+  input external delay                                                            0.34      0.43
+
+  rst_n (in)                                                            0.00      0.00      0.43 r
+  rst_n (net)                                          1      1.90
+  CTS_copt_h_inst_110/A (CLKBUF_X1)                                     0.00      0.00      0.43 r
+  CTS_copt_h_inst_110/Z (CLKBUF_X1)                                     0.02      0.06      0.49 r
+  copt_net_21 (net)                                    1      0.97
+  CTS_copt_h_inst_109/A (CLKBUF_X1)                                     0.02      0.00      0.49 r
+  CTS_copt_h_inst_109/Z (CLKBUF_X1)                                     0.02      0.07      0.56 r
+  copt_net_20 (net)                                    1      0.94
+  CTS_copt_h_inst_108/A (CLKBUF_X1)                                     0.02      0.00      0.56 r
+  CTS_copt_h_inst_108/Z (CLKBUF_X1)                                     0.02      0.08      0.63 r
+  copt_net_19 (net)                                    1      1.59
+  CTS_copt_h_inst_107/A (CLKBUF_X1)                                     0.02      0.00      0.63 r
+  CTS_copt_h_inst_107/Z (CLKBUF_X1)                                     0.02      0.07      0.71 r
+  copt_net_18 (net)                                    1      0.91
+  CTS_copt_h_inst_106/A (CLKBUF_X1)                                     0.02      0.00      0.71 r
+  CTS_copt_h_inst_106/Z (CLKBUF_X1)                                     0.02      0.08      0.78 r
+  copt_net_17 (net)                                    1      1.63
+  CTS_copt_h_inst_112/A (CLKBUF_X1)                                     0.02      0.00      0.78 r
+  CTS_copt_h_inst_112/Z (CLKBUF_X1)                                     0.02      0.08      0.86 r
+  copt_net_23 (net)                                    1      1.62
+  CTS_copt_h_inst_105/A (CLKBUF_X1)                                     0.02      0.00      0.86 r
+  CTS_copt_h_inst_105/Z (CLKBUF_X1)                                     0.06      0.12      0.98 r
+  copt_net_16 (net)                                    4      6.12
+  CTS_copt_h_inst_104/A (CLKBUF_X1)                                     0.06      0.00      0.98 r
+  CTS_copt_h_inst_104/Z (CLKBUF_X1)                                     0.23      0.31      1.29 r
+  copt_net_15 (net)                                   13     26.84
+  TX_ins_data_reg_4_/RN (DFFR_X1)                                       0.23      0.00      1.29 r
+  data arrival time                                                                         1.29
+
+  clock clk (rise edge)                                                           0.00      0.00
+  source latency                                                                  0.00      0.00
+  clk (in)                                                              0.02      0.01      0.01 r
+  clk (net)                                            3     11.45
+  TX_ins_clk_gate_data_reg/latch/CK (CLKGATE_X4)                        0.02      0.00      0.01 r
+  TX_ins_clk_gate_data_reg/latch/GCK (CLKGATE_X4)                       0.04      0.09      0.09 r
+  TX_ins_clk_gate_data_reg/ENCLK (net)                11     13.11
+  TX_ins_data_reg_4_/CK (DFFR_X1)                                       0.04      0.00      0.09 r
+
+  clock reconvergence pessimism                                                  -0.00      0.09
+  clock uncertainty                                                               0.08      0.17
+  library hold time                                                               1.02      1.19
+  data required time                                                                        1.19
+  -------------------------------------------------------------------------------------------------------
+  data required time                                                                        1.19
+  data arrival time                                                                        -1.29
+  -------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                               0.10
+
+
+
+  Startpoint: rst_n (input port clocked by clk)
+  Endpoint: TX_ins_data_reg_6_ (removal check against rising-edge clock clocked by clk)
+  Mode: func
+  Corner: SS_125C
+  Scenario: func_SS_125C
+  Path Group: clk
+  Path Type: min
+
+  Point                                             Fanout    Cap      Trans      Incr      Path  
+  -------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                           0.00      0.00
+  clock network delay (ideal)                                                     0.09      0.09
+  input external delay                                                            0.34      0.43
+
+  rst_n (in)                                                            0.00      0.00      0.43 r
+  rst_n (net)                                          1      1.90
+  CTS_copt_h_inst_110/A (CLKBUF_X1)                                     0.00      0.00      0.43 r
+  CTS_copt_h_inst_110/Z (CLKBUF_X1)                                     0.02      0.06      0.49 r
+  copt_net_21 (net)                                    1      0.97
+  CTS_copt_h_inst_109/A (CLKBUF_X1)                                     0.02      0.00      0.49 r
+  CTS_copt_h_inst_109/Z (CLKBUF_X1)                                     0.02      0.07      0.56 r
+  copt_net_20 (net)                                    1      0.94
+  CTS_copt_h_inst_108/A (CLKBUF_X1)                                     0.02      0.00      0.56 r
+  CTS_copt_h_inst_108/Z (CLKBUF_X1)                                     0.02      0.08      0.63 r
+  copt_net_19 (net)                                    1      1.59
+  CTS_copt_h_inst_107/A (CLKBUF_X1)                                     0.02      0.00      0.63 r
+  CTS_copt_h_inst_107/Z (CLKBUF_X1)                                     0.02      0.07      0.71 r
+  copt_net_18 (net)                                    1      0.91
+  CTS_copt_h_inst_106/A (CLKBUF_X1)                                     0.02      0.00      0.71 r
+  CTS_copt_h_inst_106/Z (CLKBUF_X1)                                     0.02      0.08      0.78 r
+  copt_net_17 (net)                                    1      1.63
+  CTS_copt_h_inst_112/A (CLKBUF_X1)                                     0.02      0.00      0.78 r
+  CTS_copt_h_inst_112/Z (CLKBUF_X1)                                     0.02      0.08      0.86 r
+  copt_net_23 (net)                                    1      1.62
+  CTS_copt_h_inst_105/A (CLKBUF_X1)                                     0.02      0.00      0.86 r
+  CTS_copt_h_inst_105/Z (CLKBUF_X1)                                     0.06      0.12      0.98 r
+  copt_net_16 (net)                                    4      6.12
+  CTS_copt_h_inst_104/A (CLKBUF_X1)                                     0.06      0.00      0.98 r
+  CTS_copt_h_inst_104/Z (CLKBUF_X1)                                     0.23      0.31      1.29 r
+  copt_net_15 (net)                                   13     26.84
+  TX_ins_data_reg_6_/RN (DFFR_X1)                                       0.23      0.00      1.29 r
+  data arrival time                                                                         1.29
+
+  clock clk (rise edge)                                                           0.00      0.00
+  source latency                                                                  0.00      0.00
+  clk (in)                                                              0.02      0.01      0.01 r
+  clk (net)                                            3     11.45
+  TX_ins_clk_gate_data_reg/latch/CK (CLKGATE_X4)                        0.02      0.00      0.01 r
+  TX_ins_clk_gate_data_reg/latch/GCK (CLKGATE_X4)                       0.04      0.09      0.09 r
+  TX_ins_clk_gate_data_reg/ENCLK (net)                11     13.11
+  TX_ins_data_reg_6_/CK (DFFR_X1)                                       0.04      0.00      0.09 r
+
+  clock reconvergence pessimism                                                  -0.00      0.09
+  clock uncertainty                                                               0.08      0.17
+  library hold time                                                               1.02      1.19
+  data required time                                                                        1.19
+  -------------------------------------------------------------------------------------------------------
+  data required time                                                                        1.19
+  data arrival time                                                                        -1.29
+  -------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                               0.10
+
+
+
+  Startpoint: rst_n (input port clocked by clk)
+  Endpoint: TX_ins_data_reg_8_ (removal check against rising-edge clock clocked by clk)
+  Mode: func
+  Corner: SS_125C
+  Scenario: func_SS_125C
+  Path Group: clk
+  Path Type: min
+
+  Point                                             Fanout    Cap      Trans      Incr      Path  
+  -------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                           0.00      0.00
+  clock network delay (ideal)                                                     0.09      0.09
+  input external delay                                                            0.34      0.43
+
+  rst_n (in)                                                            0.00      0.00      0.43 r
+  rst_n (net)                                          1      1.90
+  CTS_copt_h_inst_110/A (CLKBUF_X1)                                     0.00      0.00      0.43 r
+  CTS_copt_h_inst_110/Z (CLKBUF_X1)                                     0.02      0.06      0.49 r
+  copt_net_21 (net)                                    1      0.97
+  CTS_copt_h_inst_109/A (CLKBUF_X1)                                     0.02      0.00      0.49 r
+  CTS_copt_h_inst_109/Z (CLKBUF_X1)                                     0.02      0.07      0.56 r
+  copt_net_20 (net)                                    1      0.94
+  CTS_copt_h_inst_108/A (CLKBUF_X1)                                     0.02      0.00      0.56 r
+  CTS_copt_h_inst_108/Z (CLKBUF_X1)                                     0.02      0.08      0.63 r
+  copt_net_19 (net)                                    1      1.59
+  CTS_copt_h_inst_107/A (CLKBUF_X1)                                     0.02      0.00      0.63 r
+  CTS_copt_h_inst_107/Z (CLKBUF_X1)                                     0.02      0.07      0.71 r
+  copt_net_18 (net)                                    1      0.91
+  CTS_copt_h_inst_106/A (CLKBUF_X1)                                     0.02      0.00      0.71 r
+  CTS_copt_h_inst_106/Z (CLKBUF_X1)                                     0.02      0.08      0.78 r
+  copt_net_17 (net)                                    1      1.63
+  CTS_copt_h_inst_112/A (CLKBUF_X1)                                     0.02      0.00      0.78 r
+  CTS_copt_h_inst_112/Z (CLKBUF_X1)                                     0.02      0.08      0.86 r
+  copt_net_23 (net)                                    1      1.62
+  CTS_copt_h_inst_105/A (CLKBUF_X1)                                     0.02      0.00      0.86 r
+  CTS_copt_h_inst_105/Z (CLKBUF_X1)                                     0.06      0.12      0.98 r
+  copt_net_16 (net)                                    4      6.12
+  CTS_copt_h_inst_104/A (CLKBUF_X1)                                     0.06      0.00      0.98 r
+  CTS_copt_h_inst_104/Z (CLKBUF_X1)                                     0.23      0.31      1.29 r
+  copt_net_15 (net)                                   13     26.84
+  TX_ins_data_reg_8_/RN (DFFR_X1)                                       0.23      0.00      1.29 r
+  data arrival time                                                                         1.29
+
+  clock clk (rise edge)                                                           0.00      0.00
+  source latency                                                                  0.00      0.00
+  clk (in)                                                              0.02      0.01      0.01 r
+  clk (net)                                            3     11.45
+  TX_ins_clk_gate_data_reg/latch/CK (CLKGATE_X4)                        0.02      0.00      0.01 r
+  TX_ins_clk_gate_data_reg/latch/GCK (CLKGATE_X4)                       0.04      0.09      0.09 r
+  TX_ins_clk_gate_data_reg/ENCLK (net)                11     13.11
+  TX_ins_data_reg_8_/CK (DFFR_X1)                                       0.04      0.00      0.09 r
+
+  clock reconvergence pessimism                                                  -0.00      0.09
+  clock uncertainty                                                               0.08      0.17
+  library hold time                                                               1.02      1.19
+  data required time                                                                        1.19
+  -------------------------------------------------------------------------------------------------------
+  data required time                                                                        1.19
+  data arrival time                                                                        -1.29
+  -------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                               0.10
+
+
+
+  Startpoint: rst_n (input port clocked by clk)
+  Endpoint: TX_ins_data_reg_0_ (removal check against rising-edge clock clocked by clk)
+  Mode: func
+  Corner: SS_125C
+  Scenario: func_SS_125C
+  Path Group: clk
+  Path Type: min
+
+  Point                                             Fanout    Cap      Trans      Incr      Path  
+  -------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                           0.00      0.00
+  clock network delay (ideal)                                                     0.09      0.09
+  input external delay                                                            0.34      0.43
+
+  rst_n (in)                                                            0.00      0.00      0.43 r
+  rst_n (net)                                          1      1.90
+  CTS_copt_h_inst_110/A (CLKBUF_X1)                                     0.00      0.00      0.43 r
+  CTS_copt_h_inst_110/Z (CLKBUF_X1)                                     0.02      0.06      0.49 r
+  copt_net_21 (net)                                    1      0.97
+  CTS_copt_h_inst_109/A (CLKBUF_X1)                                     0.02      0.00      0.49 r
+  CTS_copt_h_inst_109/Z (CLKBUF_X1)                                     0.02      0.07      0.56 r
+  copt_net_20 (net)                                    1      0.94
+  CTS_copt_h_inst_108/A (CLKBUF_X1)                                     0.02      0.00      0.56 r
+  CTS_copt_h_inst_108/Z (CLKBUF_X1)                                     0.02      0.08      0.63 r
+  copt_net_19 (net)                                    1      1.59
+  CTS_copt_h_inst_107/A (CLKBUF_X1)                                     0.02      0.00      0.63 r
+  CTS_copt_h_inst_107/Z (CLKBUF_X1)                                     0.02      0.07      0.71 r
+  copt_net_18 (net)                                    1      0.91
+  CTS_copt_h_inst_106/A (CLKBUF_X1)                                     0.02      0.00      0.71 r
+  CTS_copt_h_inst_106/Z (CLKBUF_X1)                                     0.02      0.08      0.78 r
+  copt_net_17 (net)                                    1      1.63
+  CTS_copt_h_inst_112/A (CLKBUF_X1)                                     0.02      0.00      0.78 r
+  CTS_copt_h_inst_112/Z (CLKBUF_X1)                                     0.02      0.08      0.86 r
+  copt_net_23 (net)                                    1      1.62
+  CTS_copt_h_inst_105/A (CLKBUF_X1)                                     0.02      0.00      0.86 r
+  CTS_copt_h_inst_105/Z (CLKBUF_X1)                                     0.06      0.12      0.98 r
+  copt_net_16 (net)                                    4      6.12
+  CTS_copt_h_inst_104/A (CLKBUF_X1)                                     0.06      0.00      0.98 r
+  CTS_copt_h_inst_104/Z (CLKBUF_X1)                                     0.23      0.31      1.29 r
+  copt_net_15 (net)                                   13     26.84
+  TX_ins_data_reg_0_/RN (DFFR_X1)                                       0.23      0.00      1.29 r
+  data arrival time                                                                         1.29
+
+  clock clk (rise edge)                                                           0.00      0.00
+  source latency                                                                  0.00      0.00
+  clk (in)                                                              0.02      0.01      0.01 r
+  clk (net)                                            3     11.45
+  TX_ins_clk_gate_data_reg/latch/CK (CLKGATE_X4)                        0.02      0.00      0.01 r
+  TX_ins_clk_gate_data_reg/latch/GCK (CLKGATE_X4)                       0.04      0.09      0.09 r
+  TX_ins_clk_gate_data_reg/ENCLK (net)                11     13.11
+  TX_ins_data_reg_0_/CK (DFFR_X1)                                       0.04      0.00      0.09 r
+
+  clock reconvergence pessimism                                                  -0.00      0.09
+  clock uncertainty                                                               0.08      0.17
+  library hold time                                                               1.02      1.19
+  data required time                                                                        1.19
+  -------------------------------------------------------------------------------------------------------
+  data required time                                                                        1.19
+  data arrival time                                                                        -1.29
+  -------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                               0.10
+
+
+
+  Startpoint: rst_n (input port clocked by clk)
+  Endpoint: TX_ins_data_reg_5_ (removal check against rising-edge clock clocked by clk)
+  Mode: func
+  Corner: SS_125C
+  Scenario: func_SS_125C
+  Path Group: clk
+  Path Type: min
+
+  Point                                             Fanout    Cap      Trans      Incr      Path  
+  -------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                           0.00      0.00
+  clock network delay (ideal)                                                     0.09      0.09
+  input external delay                                                            0.34      0.43
+
+  rst_n (in)                                                            0.00      0.00      0.43 r
+  rst_n (net)                                          1      1.90
+  CTS_copt_h_inst_110/A (CLKBUF_X1)                                     0.00      0.00      0.43 r
+  CTS_copt_h_inst_110/Z (CLKBUF_X1)                                     0.02      0.06      0.49 r
+  copt_net_21 (net)                                    1      0.97
+  CTS_copt_h_inst_109/A (CLKBUF_X1)                                     0.02      0.00      0.49 r
+  CTS_copt_h_inst_109/Z (CLKBUF_X1)                                     0.02      0.07      0.56 r
+  copt_net_20 (net)                                    1      0.94
+  CTS_copt_h_inst_108/A (CLKBUF_X1)                                     0.02      0.00      0.56 r
+  CTS_copt_h_inst_108/Z (CLKBUF_X1)                                     0.02      0.08      0.63 r
+  copt_net_19 (net)                                    1      1.59
+  CTS_copt_h_inst_107/A (CLKBUF_X1)                                     0.02      0.00      0.63 r
+  CTS_copt_h_inst_107/Z (CLKBUF_X1)                                     0.02      0.07      0.71 r
+  copt_net_18 (net)                                    1      0.91
+  CTS_copt_h_inst_106/A (CLKBUF_X1)                                     0.02      0.00      0.71 r
+  CTS_copt_h_inst_106/Z (CLKBUF_X1)                                     0.02      0.08      0.78 r
+  copt_net_17 (net)                                    1      1.63
+  CTS_copt_h_inst_112/A (CLKBUF_X1)                                     0.02      0.00      0.78 r
+  CTS_copt_h_inst_112/Z (CLKBUF_X1)                                     0.02      0.08      0.86 r
+  copt_net_23 (net)                                    1      1.62
+  CTS_copt_h_inst_105/A (CLKBUF_X1)                                     0.02      0.00      0.86 r
+  CTS_copt_h_inst_105/Z (CLKBUF_X1)                                     0.06      0.12      0.98 r
+  copt_net_16 (net)                                    4      6.12
+  CTS_copt_h_inst_104/A (CLKBUF_X1)                                     0.06      0.00      0.98 r
+  CTS_copt_h_inst_104/Z (CLKBUF_X1)                                     0.23      0.31      1.29 r
+  copt_net_15 (net)                                   13     26.84
+  TX_ins_data_reg_5_/RN (DFFR_X1)                                       0.23      0.00      1.29 r
+  data arrival time                                                                         1.29
+
+  clock clk (rise edge)                                                           0.00      0.00
+  source latency                                                                  0.00      0.00
+  clk (in)                                                              0.02      0.01      0.01 r
+  clk (net)                                            3     11.45
+  TX_ins_clk_gate_data_reg/latch/CK (CLKGATE_X4)                        0.02      0.00      0.01 r
+  TX_ins_clk_gate_data_reg/latch/GCK (CLKGATE_X4)                       0.04      0.09      0.09 r
+  TX_ins_clk_gate_data_reg/ENCLK (net)                11     13.11
+  TX_ins_data_reg_5_/CK (DFFR_X1)                                       0.04      0.00      0.09 r
+
+  clock reconvergence pessimism                                                  -0.00      0.09
+  clock uncertainty                                                               0.08      0.17
+  library hold time                                                               1.02      1.19
+  data required time                                                                        1.19
+  -------------------------------------------------------------------------------------------------------
+  data required time                                                                        1.19
+  data arrival time                                                                        -1.29
+  -------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                               0.10
+
+
+
+  Startpoint: rst_n (input port clocked by clk)
+  Endpoint: TX_ins_data_reg_2_ (removal check against rising-edge clock clocked by clk)
+  Mode: func
+  Corner: SS_125C
+  Scenario: func_SS_125C
+  Path Group: clk
+  Path Type: min
+
+  Point                                             Fanout    Cap      Trans      Incr      Path  
+  -------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                           0.00      0.00
+  clock network delay (ideal)                                                     0.09      0.09
+  input external delay                                                            0.34      0.43
+
+  rst_n (in)                                                            0.00      0.00      0.43 r
+  rst_n (net)                                          1      1.90
+  CTS_copt_h_inst_110/A (CLKBUF_X1)                                     0.00      0.00      0.43 r
+  CTS_copt_h_inst_110/Z (CLKBUF_X1)                                     0.02      0.06      0.49 r
+  copt_net_21 (net)                                    1      0.97
+  CTS_copt_h_inst_109/A (CLKBUF_X1)                                     0.02      0.00      0.49 r
+  CTS_copt_h_inst_109/Z (CLKBUF_X1)                                     0.02      0.07      0.56 r
+  copt_net_20 (net)                                    1      0.94
+  CTS_copt_h_inst_108/A (CLKBUF_X1)                                     0.02      0.00      0.56 r
+  CTS_copt_h_inst_108/Z (CLKBUF_X1)                                     0.02      0.08      0.63 r
+  copt_net_19 (net)                                    1      1.59
+  CTS_copt_h_inst_107/A (CLKBUF_X1)                                     0.02      0.00      0.63 r
+  CTS_copt_h_inst_107/Z (CLKBUF_X1)                                     0.02      0.07      0.71 r
+  copt_net_18 (net)                                    1      0.91
+  CTS_copt_h_inst_106/A (CLKBUF_X1)                                     0.02      0.00      0.71 r
+  CTS_copt_h_inst_106/Z (CLKBUF_X1)                                     0.02      0.08      0.78 r
+  copt_net_17 (net)                                    1      1.63
+  CTS_copt_h_inst_112/A (CLKBUF_X1)                                     0.02      0.00      0.78 r
+  CTS_copt_h_inst_112/Z (CLKBUF_X1)                                     0.02      0.08      0.86 r
+  copt_net_23 (net)                                    1      1.62
+  CTS_copt_h_inst_105/A (CLKBUF_X1)                                     0.02      0.00      0.86 r
+  CTS_copt_h_inst_105/Z (CLKBUF_X1)                                     0.06      0.12      0.98 r
+  copt_net_16 (net)                                    4      6.12
+  CTS_copt_h_inst_104/A (CLKBUF_X1)                                     0.06      0.00      0.98 r
+  CTS_copt_h_inst_104/Z (CLKBUF_X1)                                     0.23      0.31      1.29 r
+  copt_net_15 (net)                                   13     26.84
+  TX_ins_data_reg_2_/RN (DFFR_X1)                                       0.23      0.00      1.29 r
+  data arrival time                                                                         1.29
+
+  clock clk (rise edge)                                                           0.00      0.00
+  source latency                                                                  0.00      0.00
+  clk (in)                                                              0.02      0.01      0.01 r
+  clk (net)                                            3     11.45
+  TX_ins_clk_gate_data_reg/latch/CK (CLKGATE_X4)                        0.02      0.00      0.01 r
+  TX_ins_clk_gate_data_reg/latch/GCK (CLKGATE_X4)                       0.04      0.09      0.09 r
+  TX_ins_clk_gate_data_reg/ENCLK (net)                11     13.11
+  TX_ins_data_reg_2_/CK (DFFR_X1)                                       0.04      0.00      0.09 r
+
+  clock reconvergence pessimism                                                  -0.00      0.09
+  clock uncertainty                                                               0.08      0.17
+  library hold time                                                               1.02      1.19
+  data required time                                                                        1.19
+  -------------------------------------------------------------------------------------------------------
+  data required time                                                                        1.19
+  data arrival time                                                                        -1.29
+  -------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                               0.10
+
+
+
+  Startpoint: rst_n (input port clocked by clk)
+  Endpoint: TX_ins_data_reg_3_ (removal check against rising-edge clock clocked by clk)
+  Mode: func
+  Corner: SS_125C
+  Scenario: func_SS_125C
+  Path Group: clk
+  Path Type: min
+
+  Point                                             Fanout    Cap      Trans      Incr      Path  
+  -------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                           0.00      0.00
+  clock network delay (ideal)                                                     0.09      0.09
+  input external delay                                                            0.34      0.43
+
+  rst_n (in)                                                            0.00      0.00      0.43 r
+  rst_n (net)                                          1      1.90
+  CTS_copt_h_inst_110/A (CLKBUF_X1)                                     0.00      0.00      0.43 r
+  CTS_copt_h_inst_110/Z (CLKBUF_X1)                                     0.02      0.06      0.49 r
+  copt_net_21 (net)                                    1      0.97
+  CTS_copt_h_inst_109/A (CLKBUF_X1)                                     0.02      0.00      0.49 r
+  CTS_copt_h_inst_109/Z (CLKBUF_X1)                                     0.02      0.07      0.56 r
+  copt_net_20 (net)                                    1      0.94
+  CTS_copt_h_inst_108/A (CLKBUF_X1)                                     0.02      0.00      0.56 r
+  CTS_copt_h_inst_108/Z (CLKBUF_X1)                                     0.02      0.08      0.63 r
+  copt_net_19 (net)                                    1      1.59
+  CTS_copt_h_inst_107/A (CLKBUF_X1)                                     0.02      0.00      0.63 r
+  CTS_copt_h_inst_107/Z (CLKBUF_X1)                                     0.02      0.07      0.71 r
+  copt_net_18 (net)                                    1      0.91
+  CTS_copt_h_inst_106/A (CLKBUF_X1)                                     0.02      0.00      0.71 r
+  CTS_copt_h_inst_106/Z (CLKBUF_X1)                                     0.02      0.08      0.78 r
+  copt_net_17 (net)                                    1      1.63
+  CTS_copt_h_inst_112/A (CLKBUF_X1)                                     0.02      0.00      0.78 r
+  CTS_copt_h_inst_112/Z (CLKBUF_X1)                                     0.02      0.08      0.86 r
+  copt_net_23 (net)                                    1      1.62
+  CTS_copt_h_inst_105/A (CLKBUF_X1)                                     0.02      0.00      0.86 r
+  CTS_copt_h_inst_105/Z (CLKBUF_X1)                                     0.06      0.12      0.98 r
+  copt_net_16 (net)                                    4      6.12
+  CTS_copt_h_inst_104/A (CLKBUF_X1)                                     0.06      0.00      0.98 r
+  CTS_copt_h_inst_104/Z (CLKBUF_X1)                                     0.23      0.31      1.29 r
+  copt_net_15 (net)                                   13     26.84
+  TX_ins_data_reg_3_/RN (DFFR_X1)                                       0.23      0.00      1.29 r
+  data arrival time                                                                         1.29
+
+  clock clk (rise edge)                                                           0.00      0.00
+  source latency                                                                  0.00      0.00
+  clk (in)                                                              0.02      0.01      0.01 r
+  clk (net)                                            3     11.45
+  TX_ins_clk_gate_data_reg/latch/CK (CLKGATE_X4)                        0.02      0.00      0.01 r
+  TX_ins_clk_gate_data_reg/latch/GCK (CLKGATE_X4)                       0.04      0.09      0.09 r
+  TX_ins_clk_gate_data_reg/ENCLK (net)                11     13.11
+  TX_ins_data_reg_3_/CK (DFFR_X1)                                       0.04      0.00      0.09 r
+
+  clock reconvergence pessimism                                                  -0.00      0.09
+  clock uncertainty                                                               0.08      0.17
+  library hold time                                                               1.02      1.19
+  data required time                                                                        1.19
+  -------------------------------------------------------------------------------------------------------
+  data required time                                                                        1.19
+  data arrival time                                                                        -1.29
+  -------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                               0.10
+
+
+
+  Startpoint: rst_n (input port clocked by clk)
+  Endpoint: TX_ins_data_reg_1_ (removal check against rising-edge clock clocked by clk)
+  Mode: func
+  Corner: SS_125C
+  Scenario: func_SS_125C
+  Path Group: clk
+  Path Type: min
+
+  Point                                             Fanout    Cap      Trans      Incr      Path  
+  -------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                           0.00      0.00
+  clock network delay (ideal)                                                     0.09      0.09
+  input external delay                                                            0.34      0.43
+
+  rst_n (in)                                                            0.00      0.00      0.43 r
+  rst_n (net)                                          1      1.90
+  CTS_copt_h_inst_110/A (CLKBUF_X1)                                     0.00      0.00      0.43 r
+  CTS_copt_h_inst_110/Z (CLKBUF_X1)                                     0.02      0.06      0.49 r
+  copt_net_21 (net)                                    1      0.97
+  CTS_copt_h_inst_109/A (CLKBUF_X1)                                     0.02      0.00      0.49 r
+  CTS_copt_h_inst_109/Z (CLKBUF_X1)                                     0.02      0.07      0.56 r
+  copt_net_20 (net)                                    1      0.94
+  CTS_copt_h_inst_108/A (CLKBUF_X1)                                     0.02      0.00      0.56 r
+  CTS_copt_h_inst_108/Z (CLKBUF_X1)                                     0.02      0.08      0.63 r
+  copt_net_19 (net)                                    1      1.59
+  CTS_copt_h_inst_107/A (CLKBUF_X1)                                     0.02      0.00      0.63 r
+  CTS_copt_h_inst_107/Z (CLKBUF_X1)                                     0.02      0.07      0.71 r
+  copt_net_18 (net)                                    1      0.91
+  CTS_copt_h_inst_106/A (CLKBUF_X1)                                     0.02      0.00      0.71 r
+  CTS_copt_h_inst_106/Z (CLKBUF_X1)                                     0.02      0.08      0.78 r
+  copt_net_17 (net)                                    1      1.63
+  CTS_copt_h_inst_112/A (CLKBUF_X1)                                     0.02      0.00      0.78 r
+  CTS_copt_h_inst_112/Z (CLKBUF_X1)                                     0.02      0.08      0.86 r
+  copt_net_23 (net)                                    1      1.62
+  CTS_copt_h_inst_105/A (CLKBUF_X1)                                     0.02      0.00      0.86 r
+  CTS_copt_h_inst_105/Z (CLKBUF_X1)                                     0.06      0.12      0.98 r
+  copt_net_16 (net)                                    4      6.12
+  CTS_copt_h_inst_104/A (CLKBUF_X1)                                     0.06      0.00      0.98 r
+  CTS_copt_h_inst_104/Z (CLKBUF_X1)                                     0.23      0.31      1.29 r
+  copt_net_15 (net)                                   13     26.84
+  TX_ins_data_reg_1_/RN (DFFR_X1)                                       0.23      0.00      1.29 r
+  data arrival time                                                                         1.29
+
+  clock clk (rise edge)                                                           0.00      0.00
+  source latency                                                                  0.00      0.00
+  clk (in)                                                              0.02      0.01      0.01 r
+  clk (net)                                            3     11.45
+  TX_ins_clk_gate_data_reg/latch/CK (CLKGATE_X4)                        0.02      0.00      0.01 r
+  TX_ins_clk_gate_data_reg/latch/GCK (CLKGATE_X4)                       0.04      0.09      0.09 r
+  TX_ins_clk_gate_data_reg/ENCLK (net)                11     13.11
+  TX_ins_data_reg_1_/CK (DFFR_X1)                                       0.04      0.00      0.09 r
+
+  clock reconvergence pessimism                                                  -0.00      0.09
+  clock uncertainty                                                               0.08      0.17
+  library hold time                                                               1.02      1.19
+  data required time                                                                        1.19
+  -------------------------------------------------------------------------------------------------------
+  data required time                                                                        1.19
+  data arrival time                                                                        -1.29
+  -------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                               0.10
+
+
+
+  Startpoint: rst_n (input port clocked by clk)
+  Endpoint: TX_ins_data_reg_10_ (removal check against rising-edge clock clocked by clk)
+  Mode: func
+  Corner: SS_125C
+  Scenario: func_SS_125C
+  Path Group: clk
+  Path Type: min
+
+  Point                                             Fanout    Cap      Trans      Incr      Path  
+  -------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                           0.00      0.00
+  clock network delay (ideal)                                                     0.09      0.09
+  input external delay                                                            0.34      0.43
+
+  rst_n (in)                                                            0.00      0.00      0.43 r
+  rst_n (net)                                          1      1.90
+  CTS_copt_h_inst_110/A (CLKBUF_X1)                                     0.00      0.00      0.43 r
+  CTS_copt_h_inst_110/Z (CLKBUF_X1)                                     0.02      0.06      0.49 r
+  copt_net_21 (net)                                    1      0.97
+  CTS_copt_h_inst_109/A (CLKBUF_X1)                                     0.02      0.00      0.49 r
+  CTS_copt_h_inst_109/Z (CLKBUF_X1)                                     0.02      0.07      0.56 r
+  copt_net_20 (net)                                    1      0.94
+  CTS_copt_h_inst_108/A (CLKBUF_X1)                                     0.02      0.00      0.56 r
+  CTS_copt_h_inst_108/Z (CLKBUF_X1)                                     0.02      0.08      0.63 r
+  copt_net_19 (net)                                    1      1.59
+  CTS_copt_h_inst_107/A (CLKBUF_X1)                                     0.02      0.00      0.63 r
+  CTS_copt_h_inst_107/Z (CLKBUF_X1)                                     0.02      0.07      0.71 r
+  copt_net_18 (net)                                    1      0.91
+  CTS_copt_h_inst_106/A (CLKBUF_X1)                                     0.02      0.00      0.71 r
+  CTS_copt_h_inst_106/Z (CLKBUF_X1)                                     0.02      0.08      0.78 r
+  copt_net_17 (net)                                    1      1.63
+  CTS_copt_h_inst_112/A (CLKBUF_X1)                                     0.02      0.00      0.78 r
+  CTS_copt_h_inst_112/Z (CLKBUF_X1)                                     0.02      0.08      0.86 r
+  copt_net_23 (net)                                    1      1.62
+  CTS_copt_h_inst_105/A (CLKBUF_X1)                                     0.02      0.00      0.86 r
+  CTS_copt_h_inst_105/Z (CLKBUF_X1)                                     0.06      0.12      0.98 r
+  copt_net_16 (net)                                    4      6.12
+  CTS_copt_h_inst_104/A (CLKBUF_X1)                                     0.06      0.00      0.98 r
+  CTS_copt_h_inst_104/Z (CLKBUF_X1)                                     0.23      0.31      1.29 r
+  copt_net_15 (net)                                   13     26.84
+  TX_ins_data_reg_10_/RN (DFFR_X1)                                      0.23      0.00      1.29 r
+  data arrival time                                                                         1.29
+
+  clock clk (rise edge)                                                           0.00      0.00
+  source latency                                                                  0.00      0.00
+  clk (in)                                                              0.02      0.01      0.01 r
+  clk (net)                                            3     11.45
+  TX_ins_clk_gate_data_reg/latch/CK (CLKGATE_X4)                        0.02      0.00      0.01 r
+  TX_ins_clk_gate_data_reg/latch/GCK (CLKGATE_X4)                       0.04      0.09      0.09 r
+  TX_ins_clk_gate_data_reg/ENCLK (net)                11     13.11
+  TX_ins_data_reg_10_/CK (DFFR_X1)                                      0.04      0.00      0.09 r
+
+  clock reconvergence pessimism                                                  -0.00      0.09
+  clock uncertainty                                                               0.08      0.17
+  library hold time                                                               1.02      1.19
+  data required time                                                                        1.19
+  -------------------------------------------------------------------------------------------------------
+  data required time                                                                        1.19
+  data arrival time                                                                        -1.29
+  -------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                               0.10
+
+
+
+  Startpoint: rst_n (input port clocked by clk)
+  Endpoint: TX_ins_data_reg_9_ (removal check against rising-edge clock clocked by clk)
+  Mode: func
+  Corner: SS_125C
+  Scenario: func_SS_125C
+  Path Group: clk
+  Path Type: min
+
+  Point                                             Fanout    Cap      Trans      Incr      Path  
+  -------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                           0.00      0.00
+  clock network delay (ideal)                                                     0.09      0.09
+  input external delay                                                            0.34      0.43
+
+  rst_n (in)                                                            0.00      0.00      0.43 r
+  rst_n (net)                                          1      1.90
+  CTS_copt_h_inst_110/A (CLKBUF_X1)                                     0.00      0.00      0.43 r
+  CTS_copt_h_inst_110/Z (CLKBUF_X1)                                     0.02      0.06      0.49 r
+  copt_net_21 (net)                                    1      0.97
+  CTS_copt_h_inst_109/A (CLKBUF_X1)                                     0.02      0.00      0.49 r
+  CTS_copt_h_inst_109/Z (CLKBUF_X1)                                     0.02      0.07      0.56 r
+  copt_net_20 (net)                                    1      0.94
+  CTS_copt_h_inst_108/A (CLKBUF_X1)                                     0.02      0.00      0.56 r
+  CTS_copt_h_inst_108/Z (CLKBUF_X1)                                     0.02      0.08      0.63 r
+  copt_net_19 (net)                                    1      1.59
+  CTS_copt_h_inst_107/A (CLKBUF_X1)                                     0.02      0.00      0.63 r
+  CTS_copt_h_inst_107/Z (CLKBUF_X1)                                     0.02      0.07      0.71 r
+  copt_net_18 (net)                                    1      0.91
+  CTS_copt_h_inst_106/A (CLKBUF_X1)                                     0.02      0.00      0.71 r
+  CTS_copt_h_inst_106/Z (CLKBUF_X1)                                     0.02      0.08      0.78 r
+  copt_net_17 (net)                                    1      1.63
+  CTS_copt_h_inst_112/A (CLKBUF_X1)                                     0.02      0.00      0.78 r
+  CTS_copt_h_inst_112/Z (CLKBUF_X1)                                     0.02      0.08      0.86 r
+  copt_net_23 (net)                                    1      1.62
+  CTS_copt_h_inst_105/A (CLKBUF_X1)                                     0.02      0.00      0.86 r
+  CTS_copt_h_inst_105/Z (CLKBUF_X1)                                     0.06      0.12      0.98 r
+  copt_net_16 (net)                                    4      6.12
+  CTS_copt_h_inst_104/A (CLKBUF_X1)                                     0.06      0.00      0.98 r
+  CTS_copt_h_inst_104/Z (CLKBUF_X1)                                     0.23      0.31      1.29 r
+  copt_net_15 (net)                                   13     26.84
+  TX_ins_data_reg_9_/RN (DFFR_X1)                                       0.23      0.00      1.29 r
+  data arrival time                                                                         1.29
+
+  clock clk (rise edge)                                                           0.00      0.00
+  source latency                                                                  0.00      0.00
+  clk (in)                                                              0.02      0.01      0.01 r
+  clk (net)                                            3     11.45
+  TX_ins_clk_gate_data_reg/latch/CK (CLKGATE_X4)                        0.02      0.00      0.01 r
+  TX_ins_clk_gate_data_reg/latch/GCK (CLKGATE_X4)                       0.04      0.09      0.09 r
+  TX_ins_clk_gate_data_reg/ENCLK (net)                11     13.11
+  TX_ins_data_reg_9_/CK (DFFR_X1)                                       0.04      0.00      0.09 r
+
+  clock reconvergence pessimism                                                  -0.00      0.09
+  clock uncertainty                                                               0.08      0.17
+  library hold time                                                               1.02      1.19
+  data required time                                                                        1.19
+  -------------------------------------------------------------------------------------------------------
+  data required time                                                                        1.19
+  data arrival time                                                                        -1.29
+  -------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                               0.10
+
+
+
+  Startpoint: rst_n (input port clocked by clk)
+  Endpoint: TX_ins_data_reg_7_ (removal check against rising-edge clock clocked by clk)
+  Mode: func
+  Corner: SS_125C
+  Scenario: func_SS_125C
+  Path Group: clk
+  Path Type: min
+
+  Point                                             Fanout    Cap      Trans      Incr      Path  
+  -------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                           0.00      0.00
+  clock network delay (ideal)                                                     0.09      0.09
+  input external delay                                                            0.34      0.43
+
+  rst_n (in)                                                            0.00      0.00      0.43 r
+  rst_n (net)                                          1      1.90
+  CTS_copt_h_inst_110/A (CLKBUF_X1)                                     0.00      0.00      0.43 r
+  CTS_copt_h_inst_110/Z (CLKBUF_X1)                                     0.02      0.06      0.49 r
+  copt_net_21 (net)                                    1      0.97
+  CTS_copt_h_inst_109/A (CLKBUF_X1)                                     0.02      0.00      0.49 r
+  CTS_copt_h_inst_109/Z (CLKBUF_X1)                                     0.02      0.07      0.56 r
+  copt_net_20 (net)                                    1      0.94
+  CTS_copt_h_inst_108/A (CLKBUF_X1)                                     0.02      0.00      0.56 r
+  CTS_copt_h_inst_108/Z (CLKBUF_X1)                                     0.02      0.08      0.63 r
+  copt_net_19 (net)                                    1      1.59
+  CTS_copt_h_inst_107/A (CLKBUF_X1)                                     0.02      0.00      0.63 r
+  CTS_copt_h_inst_107/Z (CLKBUF_X1)                                     0.02      0.07      0.71 r
+  copt_net_18 (net)                                    1      0.91
+  CTS_copt_h_inst_106/A (CLKBUF_X1)                                     0.02      0.00      0.71 r
+  CTS_copt_h_inst_106/Z (CLKBUF_X1)                                     0.02      0.08      0.78 r
+  copt_net_17 (net)                                    1      1.63
+  CTS_copt_h_inst_112/A (CLKBUF_X1)                                     0.02      0.00      0.78 r
+  CTS_copt_h_inst_112/Z (CLKBUF_X1)                                     0.02      0.08      0.86 r
+  copt_net_23 (net)                                    1      1.62
+  CTS_copt_h_inst_105/A (CLKBUF_X1)                                     0.02      0.00      0.86 r
+  CTS_copt_h_inst_105/Z (CLKBUF_X1)                                     0.06      0.12      0.98 r
+  copt_net_16 (net)                                    4      6.12
+  CTS_copt_h_inst_104/A (CLKBUF_X1)                                     0.06      0.00      0.98 r
+  CTS_copt_h_inst_104/Z (CLKBUF_X1)                                     0.23      0.31      1.29 r
+  copt_net_15 (net)                                   13     26.84
+  TX_ins_data_reg_7_/RN (DFFR_X1)                                       0.23      0.00      1.29 r
+  data arrival time                                                                         1.29
+
+  clock clk (rise edge)                                                           0.00      0.00
+  source latency                                                                  0.00      0.00
+  clk (in)                                                              0.02      0.01      0.01 r
+  clk (net)                                            3     11.45
+  TX_ins_clk_gate_data_reg/latch/CK (CLKGATE_X4)                        0.02      0.00      0.01 r
+  TX_ins_clk_gate_data_reg/latch/GCK (CLKGATE_X4)                       0.04      0.09      0.09 r
+  TX_ins_clk_gate_data_reg/ENCLK (net)                11     13.11
+  TX_ins_data_reg_7_/CK (DFFR_X1)                                       0.04      0.00      0.09 r
+
+  clock reconvergence pessimism                                                  -0.00      0.09
+  clock uncertainty                                                               0.08      0.17
+  library hold time                                                               1.02      1.19
+  data required time                                                                        1.19
+  -------------------------------------------------------------------------------------------------------
+  data required time                                                                        1.19
+  data arrival time                                                                        -1.29
+  -------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                               0.10
+
+
+
+  Startpoint: rst_n (input port clocked by clk)
+  Endpoint: RX_ins_rx_data_reg_7_ (removal check against rising-edge clock clocked by clk)
+  Mode: func
+  Corner: SS_125C
+  Scenario: func_SS_125C
+  Path Group: clk
+  Path Type: min
+
+  Point                                             Fanout    Cap      Trans      Incr      Path  
+  -------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                           0.00      0.00
+  clock network delay (ideal)                                                     0.09      0.09
+  input external delay                                                            0.34      0.43
+
+  rst_n (in)                                                            0.00      0.00      0.43 r
+  rst_n (net)                                          1      1.90
+  CTS_copt_h_inst_110/A (CLKBUF_X1)                                     0.00      0.00      0.43 r
+  CTS_copt_h_inst_110/Z (CLKBUF_X1)                                     0.02      0.06      0.49 r
+  copt_net_21 (net)                                    1      0.97
+  CTS_copt_h_inst_109/A (CLKBUF_X1)                                     0.02      0.00      0.49 r
+  CTS_copt_h_inst_109/Z (CLKBUF_X1)                                     0.02      0.07      0.56 r
+  copt_net_20 (net)                                    1      0.94
+  CTS_copt_h_inst_108/A (CLKBUF_X1)                                     0.02      0.00      0.56 r
+  CTS_copt_h_inst_108/Z (CLKBUF_X1)                                     0.02      0.08      0.63 r
+  copt_net_19 (net)                                    1      1.59
+  CTS_copt_h_inst_107/A (CLKBUF_X1)                                     0.02      0.00      0.63 r
+  CTS_copt_h_inst_107/Z (CLKBUF_X1)                                     0.02      0.07      0.71 r
+  copt_net_18 (net)                                    1      0.91
+  CTS_copt_h_inst_106/A (CLKBUF_X1)                                     0.02      0.00      0.71 r
+  CTS_copt_h_inst_106/Z (CLKBUF_X1)                                     0.02      0.08      0.78 r
+  copt_net_17 (net)                                    1      1.63
+  CTS_copt_h_inst_112/A (CLKBUF_X1)                                     0.02      0.00      0.78 r
+  CTS_copt_h_inst_112/Z (CLKBUF_X1)                                     0.02      0.08      0.86 r
+  copt_net_23 (net)                                    1      1.62
+  CTS_copt_h_inst_105/A (CLKBUF_X1)                                     0.02      0.00      0.86 r
+  CTS_copt_h_inst_105/Z (CLKBUF_X1)                                     0.06      0.12      0.98 r
+  copt_net_16 (net)                                    4      6.12
+  CTS_copt_h_inst_104/A (CLKBUF_X1)                                     0.06      0.00      0.98 r
+  CTS_copt_h_inst_104/Z (CLKBUF_X1)                                     0.23      0.31      1.29 r
+  copt_net_15 (net)                                   13     26.84
+  RX_ins_rx_data_reg_7_/RN (DFFR_X1)                                    0.23      0.00      1.29 r
+  data arrival time                                                                         1.29
+
+  clock clk (rise edge)                                                           0.00      0.00
+  source latency                                                                  0.00      0.00
+  clk (in)                                                              0.02      0.01      0.01 r
+  clk (net)                                            3     11.45
+  RX_ins_clk_gate_rx_data_reg/latch/CK (CLKGATE_X4)                     0.02      0.00      0.01 r
+  RX_ins_clk_gate_rx_data_reg/latch/GCK (CLKGATE_X4)                    0.03      0.08      0.09 r
+  RX_ins_clk_gate_rx_data_reg/ENCLK (net)             11     12.16
+  RX_ins_rx_data_reg_7_/CK (DFFR_X1)                                    0.03      0.00      0.09 r
+
+  clock reconvergence pessimism                                                  -0.00      0.09
+  clock uncertainty                                                               0.08      0.17
+  library hold time                                                               1.02      1.19
+  data required time                                                                        1.19
+  -------------------------------------------------------------------------------------------------------
+  data required time                                                                        1.19
+  data arrival time                                                                        -1.29
+  -------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                               0.10
+
+
+
+  Startpoint: rst_n (input port clocked by clk)
+  Endpoint: RX_ins_rx_data_reg_10_ (removal check against rising-edge clock clocked by clk)
+  Mode: func
+  Corner: SS_125C
+  Scenario: func_SS_125C
+  Path Group: clk
+  Path Type: min
+
+  Point                                             Fanout    Cap      Trans      Incr      Path  
+  -------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                           0.00      0.00
+  clock network delay (ideal)                                                     0.09      0.09
+  input external delay                                                            0.34      0.43
+
+  rst_n (in)                                                            0.00      0.00      0.43 r
+  rst_n (net)                                          1      1.90
+  CTS_copt_h_inst_110/A (CLKBUF_X1)                                     0.00      0.00      0.43 r
+  CTS_copt_h_inst_110/Z (CLKBUF_X1)                                     0.02      0.06      0.49 r
+  copt_net_21 (net)                                    1      0.97
+  CTS_copt_h_inst_109/A (CLKBUF_X1)                                     0.02      0.00      0.49 r
+  CTS_copt_h_inst_109/Z (CLKBUF_X1)                                     0.02      0.07      0.56 r
+  copt_net_20 (net)                                    1      0.94
+  CTS_copt_h_inst_108/A (CLKBUF_X1)                                     0.02      0.00      0.56 r
+  CTS_copt_h_inst_108/Z (CLKBUF_X1)                                     0.02      0.08      0.63 r
+  copt_net_19 (net)                                    1      1.59
+  CTS_copt_h_inst_107/A (CLKBUF_X1)                                     0.02      0.00      0.63 r
+  CTS_copt_h_inst_107/Z (CLKBUF_X1)                                     0.02      0.07      0.71 r
+  copt_net_18 (net)                                    1      0.91
+  CTS_copt_h_inst_106/A (CLKBUF_X1)                                     0.02      0.00      0.71 r
+  CTS_copt_h_inst_106/Z (CLKBUF_X1)                                     0.02      0.08      0.78 r
+  copt_net_17 (net)                                    1      1.63
+  CTS_copt_h_inst_112/A (CLKBUF_X1)                                     0.02      0.00      0.78 r
+  CTS_copt_h_inst_112/Z (CLKBUF_X1)                                     0.02      0.08      0.86 r
+  copt_net_23 (net)                                    1      1.62
+  CTS_copt_h_inst_105/A (CLKBUF_X1)                                     0.02      0.00      0.86 r
+  CTS_copt_h_inst_105/Z (CLKBUF_X1)                                     0.06      0.12      0.98 r
+  copt_net_16 (net)                                    4      6.12
+  CTS_copt_h_inst_111/A (CLKBUF_X1)                                     0.06      0.00      0.98 r
+  CTS_copt_h_inst_111/Z (CLKBUF_X1)                                     0.21      0.30      1.28 r
+  copt_net_22 (net)                                   12     25.00
+  RX_ins_rx_data_reg_10_/RN (DFFR_X1)                                   0.21      0.00      1.28 r
+  data arrival time                                                                         1.28
+
+  clock clk (rise edge)                                                           0.00      0.00
+  source latency                                                                  0.00      0.00
+  clk (in)                                                              0.02      0.01      0.01 r
+  clk (net)                                            3     11.45
+  RX_ins_clk_gate_rx_data_reg/latch/CK (CLKGATE_X4)                     0.02      0.00      0.01 r
+  RX_ins_clk_gate_rx_data_reg/latch/GCK (CLKGATE_X4)                    0.03      0.08      0.09 r
+  RX_ins_clk_gate_rx_data_reg/ENCLK (net)             11     12.16
+  RX_ins_rx_data_reg_10_/CK (DFFR_X1)                                   0.03      0.00      0.09 r
+
+  clock reconvergence pessimism                                                  -0.00      0.09
+  clock uncertainty                                                               0.08      0.17
+  library hold time                                                               1.00      1.17
+  data required time                                                                        1.17
+  -------------------------------------------------------------------------------------------------------
+  data required time                                                                        1.17
+  data arrival time                                                                        -1.28
+  -------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                               0.10
+
+
+1
